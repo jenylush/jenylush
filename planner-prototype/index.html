@@ -1,0 +1,709 @@
+<title>thevow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion meets everyday tool: calm, warm, unhurried
+   IDEA a printed wedding stationery suite (ivory card, sage ink, gold foil) that opens into working tools
+   PICTURE an illustrated garden arch with a couple in gele and fila; live budget bar, phone-framed site, fabric swatches
+   COLOUR white/ivory ground, sage green lead, champagne gold support, muted rose accent, charcoal ink
+   TYPE Cormorant Garamond display + DM Sans text
+   LAYOUT laptop: hero text left, arch right, modules as wide bands; phone: title, arch, CTAs, then stacked bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121613);--ivory:light-dark(#f7f5ee,#181d19);--surface:light-dark(#ffffff,#1b211c);
+--ink:light-dark(#272b27,#ecebe3);--muted:light-dark(#5c635b,#a8b0a5);--line:light-dark(#e4e3d9,#2d352e);
+--sage:light-dark(#4a6a4c,#9fbe99);--sage-d:light-dark(#36513a,#bed6b8);--sage-s:light-dark(#e7eee3,#223024);--sage-m:light-dark(#a9bfa3,#4e6a4f);
+--on-sage:light-dark(#ffffff,#122014);--gold:light-dark(#a8844a,#d8b97f);--gold-s:light-dark(#f4ecdc,#2c281e);
+--rose:light-dark(#b07a76,#d9a7a2);--rose-s:light-dark(#f6e8e5,#33262a);--skin:#7b4c33;--skin2:#5e3826;
+--bad:light-dark(#a8443b,#e48d84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.serif{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:24px}
+p{margin:0}a{color:var(--sage)}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.muted{color:var(--muted)}.small{font-size:14px}.nowrap{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--sage);background:var(--sage);color:var(--on-sage);font:600 15px "DM Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--sage-d);border-color:var(--sage-d)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--sage-d)}.btn.ghost:hover{background:var(--sage-s)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.link{background:none;border:0;color:var(--sage);font:15px "DM Sans",sans-serif;letter-spacing:0;vertical-align:middle;font-weight:600;cursor:pointer;padding:4px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sage-s);color:var(--sage-d);white-space:nowrap}
+.chip.gold{background:var(--gold-s);color:var(--gold)}.chip.rose{background:var(--rose-s);color:var(--rose)}.chip.bad{background:var(--rose-s);color:var(--bad)}.chip.plain{background:var(--ivory);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--sage)}
+textarea{min-height:84px;resize:vertical}
+.field{margin-bottom:14px}.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.err{color:var(--bad);font-size:14px;margin-top:4px}
+/* public nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 26px "Cormorant Garamond",serif}
+.logo small{display:block;font:500 12px "DM Sans",sans-serif;color:var(--muted);letter-spacing:0}
+.nav .links{display:flex;gap:18px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav .links a{color:var(--ink);text-decoration:none;font-size:15px}
+.nav .links a.on{color:var(--sage);font-weight:600}
+.proto{background:var(--gold-s);color:var(--ink);font-size:13px;text-align:center;padding:6px 16px}
+/* hero */
+.hero{background:var(--ivory);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero p.lead{font-size:18px;color:var(--muted);margin:18px 0 26px;max-width:34em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .art{aspect-ratio:1/0.92;width:100%}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--muted)}
+.trust b{color:var(--ink)}
+/* module bands */
+.mod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mod.flip>:first-child{order:2}
+.mod ul{padding:0;margin:18px 0 22px;list-style:none;display:grid;gap:8px}
+.mod li{padding-left:26px;position:relative}
+.mod li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--sage)}
+.tag{font-weight:600;color:var(--gold);margin-bottom:8px;font-size:15px}
+.showcase{background:var(--ivory);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.steps .card{background:var(--ivory)}
+.steps b{display:block;font:600 30px "Cormorant Garamond",serif;color:var(--gold)}
+.cta-band{background:var(--sage);color:var(--on-sage)}
+.cta-band h2{color:var(--on-sage)}
+.cta-band .btn{background:var(--on-sage);color:var(--sage-d);border-color:var(--on-sage)}
+footer{background:var(--ivory);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h4{margin:0 0 8px;color:var(--ink);font-size:15px}
+footer a{display:block;color:var(--muted);text-decoration:none;margin-bottom:4px}
+/* auth */
+.auth{min-height:calc(100svh - 120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth .side{background:var(--sage-s);display:grid;place-items:center;padding:32px}
+.auth .form{display:grid;place-items:center;padding:32px max(5vw,16px)}
+.auth form{width:100%;max-width:400px}
+/* app */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat span{display:block;font-size:14px;color:var(--muted)}
+.stat b{font-variant-numeric:lining-nums;display:block;font:600 clamp(24px,2.6vw,30px) "Cormorant Garamond",serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.modcard{display:flex;flex-direction:column;gap:12px}
+.modcard .pic{height:130px;border-radius:12px;background:var(--ivory);overflow:hidden;display:grid;place-items:center}
+.modcard p{color:var(--muted);font-size:15px;flex:1}
+.plist{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:44px minmax(0,1fr) 180px auto;gap:14px;align-items:center;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.prow .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sage-s);color:var(--sage-d)}
+.prow h4{margin:0;font-size:17px}
+.prow .acts{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.meter{height:8px;border-radius:99px;background:var(--sage-s);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sage);border-radius:99px}
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;justify-content:space-between;margin-bottom:22px}
+.phead .acts{display:flex;gap:8px;flex-wrap:wrap}
+.crumb{font-size:14px;margin-bottom:6px}.crumb a{text-decoration:none}
+.sec{margin-top:28px}.sec>h3{margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.stackbar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--ivory);border:1px solid var(--line)}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:10px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.catrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) max-content;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.catrow .tr{height:12px;background:var(--ivory);border-radius:99px;overflow:hidden;position:relative}
+.catrow .tr i{position:absolute;inset:0 auto 0 0;border-radius:99px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+.tblcard{padding:6px 10px}
+.remind{display:grid;gap:10px}
+.remind .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--ivory)}
+.note{background:var(--gold-s);border-radius:12px;padding:12px 16px;font-size:14px}
+.empty{text-align:center;padding:36px 20px;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:6px}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.builder .pv{position:sticky;top:90px}
+.phone{border:10px solid #23272a;border-radius:38px;height:680px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.phone .scr{height:100%;overflow-y:auto}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tpl{border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;background:var(--surface);text-align:center;font-size:14px;font-weight:600;color:var(--ink)}
+.tpl.on{border-color:var(--sage)}
+.tpl .sw{height:70px;border-radius:8px;margin-bottom:6px}
+.sched{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) 40px;gap:8px;margin-bottom:8px}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.photos .ph{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;background:var(--ivory);border:1px dashed var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted);text-align:center}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:600 15px "DM Sans",sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--sage-d);border-color:var(--sage)}
+/* wedding site templates (fixed light palettes; they are the couple's printed stationery) */
+.wsite{--wa:#4a6a4c;--wb:#e7eee3;--wc:#a8844a;--wi:#2a2e2a;--wg:#fbfaf5;background:var(--wg);color:var(--wi);font-family:"DM Sans",sans-serif;color-scheme:light}
+.wsite.t-champagne{--wa:#8a6b3a;--wb:#f4ecdc;--wc:#4a6a4c;--wg:#fffdf8}
+.wsite.t-blush{--wa:#9a625e;--wb:#f6e8e5;--wc:#a8844a;--wg:#fffafa}
+.ws-hero{position:relative;background:var(--wb);text-align:center;overflow:hidden}
+.ws-hero .cv{display:block;width:100%;height:260px;object-fit:cover}
+.ws-hero svg.cv{height:220px}
+.ws-t{padding:20px 18px 26px}
+.ws-t p{font-size:13px;color:var(--wa)}
+.ws-t h1{font-size:40px;color:var(--wi);margin:6px 0}
+.ws-s{padding:22px 20px;border-bottom:1px solid color-mix(in srgb,var(--wa) 18%,transparent)}
+.ws-s h2{font-size:28px;color:var(--wa);margin-bottom:10px;text-align:center}
+.ws-sch{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}
+.ws-sch .tm{font:600 22px "Cormorant Garamond",serif;color:var(--wc);white-space:nowrap}
+.ws-sch .ev{padding-bottom:12px}
+.ws-cd{display:flex;justify-content:center;gap:18px;padding:16px;background:var(--wa);color:#fff;text-align:center}
+.ws-cd b{display:block;font:600 30px "Cormorant Garamond",serif}
+.ws-cd span{font-size:12px}
+.ws-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ws-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.ws-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.ws-dots i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc}
+.wsite input,.wsite select,.wsite textarea{background:#fff;color:#2a2e2a;border-color:#dcdad0}
+.wsite .btn{background:var(--wa);border-color:var(--wa);color:#fff;width:100%}
+.wsite.full .ws-hero .cv{height:min(56vh,460px)}
+.wsite.full .ws-t h1{font-size:clamp(44px,7vw,76px)}
+.wsite.full .ws-s{max-width:720px;margin:0 auto;padding:40px 20px}
+.wsite.full .ws-gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* aso */
+.fabrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.fab{border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.fab .im{aspect-ratio:1;display:block;width:100%;object-fit:cover}
+.fab div{padding:8px 10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.pkg{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.sharebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--sage-s);border-radius:12px;padding:10px 12px}
+.sharebox code{flex:1;font-size:14px;overflow-wrap:anywhere;color:var(--sage-d)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font:600 14px "DM Sans",sans-serif;color:var(--muted);cursor:pointer;min-height:36px}
+.filter button.on{background:var(--sage);color:var(--on-sage);border-color:var(--sage)}
+.pickpkg{display:grid;gap:10px}
+.pickpkg label{display:grid;grid-template-columns:24px minmax(0,1fr) max-content;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0;font-weight:500;cursor:pointer;background:var(--surface)}
+.pickpkg label:has(input:checked){border-color:var(--sage);background:var(--sage-s)}
+.pickpkg input{width:18px;min-height:18px;accent-color:var(--sage)}
+/* modal & toast */
+.ov{position:fixed;inset:0;background:rgba(20,24,20,.5);z-index:50;display:grid;place-items:center;padding:16px}
+.mdl{background:var(--surface);border-radius:18px;max-width:520px;width:100%;max-height:calc(100svh - 32px);overflow-y:auto;padding:26px}
+.mdl h3{margin-bottom:6px}
+.mdl .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:60;font-size:15px;max-width:calc(100vw - 32px)}
+.co-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;font-size:14px}
+.spin{width:44px;height:44px;border:4px solid var(--sage-s);border-top-color:var(--sage);border-radius:50%;margin:20px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.outbox .it{display:grid;grid-template-columns:auto minmax(0,1fr) max-content;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.toggle{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);margin:0;font-weight:500}
+.toggle input{margin-top:2px}
+.integ{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.stat b,h1,h2,h3,.serif,.ws-cd b,.ws-sch .tm{font-variant-numeric:lining-nums}
+code{font-size:13px;background:var(--ivory);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .hero .wrap,.mod,.auth,.two,.builder{grid-template-columns:minmax(0,1fr)}
+ .mod.flip>:first-child{order:0}
+ .modules{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .auth .side{display:none}
+ .builder .pv{position:static}
+ footer .wrap{grid-template-columns:1fr 1fr}
+ .prow{grid-template-columns:44px minmax(0,1fr) auto}.prow .pm{grid-column:2/-1;grid-row:2}
+}
+@media(max-width:600px){
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .nav .links{gap:12px;width:100%;margin-left:0}.nav .links .hide-s{display:none}
+ .phone{height:600px;border-width:8px}
+ .sched{grid-template-columns:90px minmax(0,1fr) 40px}.sched .pl{grid-column:1/3}
+ .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ table{font-size:14px}th,td{padding:8px 4px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px;text-align:right}
+ .stack td::before{content:attr(data-l);color:var(--muted);font-size:13px;text-align:left}
+ .prow .acts{grid-column:1/-1;justify-content:flex-start}
+ .outbox .it{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="pat-damask" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#6f8f6c"/><path d="M18 4c6 6 6 10 0 14c-6-4-6-8 0-14zM18 18c6 6 6 10 0 14c-6-4-6-8 0-14z" fill="#8fae8a"/><circle cx="0" cy="18" r="4" fill="#c9b37f"/><circle cx="36" cy="18" r="4" fill="#c9b37f"/></pattern>
+  <pattern id="pat-lace" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#e9d9b8"/><circle cx="12" cy="12" r="7" fill="none" stroke="#fff8ea" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="#fff8ea"/><circle cx="0" cy="0" r="3" fill="#cdb489"/><circle cx="24" cy="24" r="3" fill="#cdb489"/><circle cx="24" cy="0" r="3" fill="#cdb489"/><circle cx="0" cy="24" r="3" fill="#cdb489"/></pattern>
+  <pattern id="pat-adire" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#b9837f"/><circle cx="20" cy="20" r="11" fill="none" stroke="#f3dcd7" stroke-width="3" stroke-dasharray="3 3"/><circle cx="20" cy="20" r="4" fill="#f3dcd7"/><path d="M0 0h8v8H0zM32 32h8v8h-8z" fill="#9a625e"/></pattern>
+  <pattern id="pat-stripe" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="20" height="20" fill="#3f5a42"/><rect width="7" height="20" fill="#a8844a"/><rect x="10" width="2" height="20" fill="#e7eee3"/></pattern>
+ </defs>
+</svg>
+
+<div id="app"></div>
+<div id="modal"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>'₦'+Math.round(+n||0).toLocaleString('en-NG');
+const id=()=>Math.random().toString(36).slice(2,9);
+const T0=new Date();T0.setHours(0,0,0,0);
+const day=n=>{const d=new Date(T0);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const today=day(0);
+const daysTo=s=>Math.round((new Date(s+'T00:00:00')-T0)/864e5);
+const fmtD=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const longD=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Date to be announced';
+const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h.toString(36)};
+const slugify=s=>String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'wedding';
+const KEY='thevow-proto-v1';
+let db=null;
+try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!db||!db.users)db={users:[],session:null,projects:[],outbox:[],auto:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Could not save in this browser (storage full or blocked). Changes last until you reload.')}};
+const me=()=>db.users.find(u=>u.id===db.session);
+const proj=pid=>db.projects.find(p=>p.id===pid);
+const mine=()=>db.projects.filter(p=>p.uid===db.session);
+const ui={tab:'details',filter:'all'};
+const AUTOS=[['payDue','Vendor payment reminders','Email 7 days and 1 day before a payment deadline.'],['overdue','Overdue expense alerts','Email the morning after a deadline passes with a balance unpaid.'],['guestConfirm','Guest payment confirmations','Send each guest a receipt when Paystack confirms their payment.'],['asoRemind','Aso Ebi payment reminders','Nudge guests who reserved fabric but have not paid, every 5 days.'],['newOrder','New order notifications','Email you when a guest submits an Aso Ebi order.'],['rsvp','RSVP notifications','Email you each time a guest responds on your wedding website.']];
+const autoOn=k=>(db.auto[db.session]||{})[k]!==false;
+function mail(to,subject,body,kind){db.outbox.unshift({id:id(),uid:db.session||'',to,subject,body,kind,at:new Date().toISOString(),channel:'Email'})}
+function mailFor(ownerUid,to,subject,body,kind){db.outbox.unshift({id:id(),uid:ownerUid,to,subject,body,kind,at:new Date().toISOString(),channel:'Email'})}
+
+/* ---------- art ---------- */
+function leaves(cx,cy,r,a0,a1,n,seed){let s=seed,o='';const R=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/(n-1),rad=a*Math.PI/180,rr=r+(R()-.5)*18,x=cx+rr*Math.cos(rad),y=cy+rr*Math.sin(rad),rot=a+90+(R()-.5)*70,f=['var(--sage)','var(--sage-m)','var(--sage-d)'][Math.floor(R()*3)];
+ o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(7+R()*6).toFixed(1)}" ry="${(15+R()*8).toFixed(1)}" fill="${f}" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+ if(R()>.78)o+=`<circle cx="${(x+(R()-.5)*14).toFixed(1)}" cy="${(y+(R()-.5)*14).toFixed(1)}" r="${(5+R()*4).toFixed(1)}" fill="${R()>.5?'var(--rose)':'var(--gold)'}"/>`}
+ return o}
+function sideLeaves(x,y0,y1,n,seed){let s=seed,o='';const R=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const y=y0+(y1-y0)*i/(n-1),xx=x+(R()-.5)*16,rot=(R()-.5)*120,f=['var(--sage)','var(--sage-m)','var(--sage-d)'][Math.floor(R()*3)];
+ o+=`<ellipse cx="${xx.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(7+R()*5).toFixed(1)}" ry="${(14+R()*7).toFixed(1)}" fill="${f}" transform="rotate(${rot.toFixed(0)} ${xx.toFixed(1)} ${y.toFixed(1)})"/>`;
+ if(R()>.8)o+=`<circle cx="${xx.toFixed(1)}" cy="${(y+8).toFixed(1)}" r="6" fill="var(--rose)"/>`}
+ return o}
+function heroArt(){
+ let gele='';for(let i=0;i<7;i++){const a=-70+i*23;gele+=`<ellipse cx="372" cy="178" rx="16" ry="42" fill="${i%2?'var(--gold)':'#c9a96a'}" transform="rotate(${a} 372 205)"/>`}
+ return `<svg class="art" viewBox="0 0 560 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustration of a couple in gele and fila beneath a garden arch">
+ <circle cx="280" cy="230" r="210" fill="var(--gold-s)"/>
+ <path d="M110 520V250a170 170 0 0 1 340 0v270z" fill="var(--sage-s)"/>
+ <path d="M150 520V256a130 130 0 0 1 260 0v264z" fill="var(--bg)"/>
+ <path d="M150 300h260v-44a130 130 0 0 0-260 0z" fill="url(#pat-lace)" opacity=".35"/>
+ ${leaves(280,250,170,180,360,34,7)}${sideLeaves(112,270,500,14,11)}${sideLeaves(448,270,500,14,23)}
+ <ellipse cx="280" cy="506" rx="220" ry="14" fill="var(--sage-s)"/>
+ <!-- groom -->
+ <path d="M168 500l18-196q18-26 54-26t52 26l16 196z" fill="var(--sage)"/>
+ <path d="M240 290v120" stroke="var(--gold)" stroke-width="4"/><path d="M226 300q14 30 28 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+ <path d="M186 304l-30 120h34z" fill="var(--sage-d)"/><path d="M292 304l30 120h-34z" fill="var(--sage-d)"/>
+ <rect x="228" y="248" width="24" height="34" rx="8" fill="var(--skin2)"/>
+ <circle cx="240" cy="230" r="30" fill="var(--skin)"/>
+ <path d="M206 214q34-40 70-6l4-14q-40-34-80 6z" fill="var(--sage-d)" transform="rotate(-8 240 210)"/>
+ <path d="M266 232q8 2 4 10" stroke="var(--skin2)" stroke-width="3" fill="none"/>
+ <!-- bride -->
+ <path d="M316 500q8-120 30-196q14-24 36-24t34 24q22 76 36 196z" fill="url(#pat-lace)"/>
+ <path d="M316 500q8-120 30-196q14-24 36-24t34 24q22 76 36 196z" fill="none" stroke="#c9a96a" stroke-width="2"/>
+ <path d="M346 312q36 40 72 0" fill="none" stroke="var(--gold)" stroke-width="3"/>
+ <rect x="362" y="246" width="20" height="36" rx="8" fill="var(--skin2)"/>
+ <circle cx="372" cy="228" r="27" fill="var(--skin)"/>
+ ${gele}<ellipse cx="372" cy="204" rx="34" ry="14" fill="var(--gold)"/>
+ <circle cx="352" cy="242" r="4" fill="var(--gold)"/>
+ <path d="M332 370q-30 10-52 0" stroke="var(--skin)" stroke-width="12" stroke-linecap="round" fill="none"/>
+ <circle cx="292" cy="372" r="16" fill="var(--rose)"/><circle cx="282" cy="362" r="10" fill="var(--rose-s)"/><circle cx="302" cy="384" r="8" fill="var(--gold)"/>
+ ${[150,190,370,420].map((x,i)=>`<circle cx="${x}" cy="${504-i%2*6}" r="${9+i%3*3}" fill="${i%2?'var(--rose)':'var(--gold)'}"/>`).join('')}
+ </svg>`}
+function coverArt(){return `<svg class="cv" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="220" fill="var(--wb)"/>
+ <path d="M110 220V130a90 90 0 0 1 180 0v90z" fill="#fff" opacity=".8"/>
+ ${leaves(200,130,92,180,360,22,5).replace(/var\(--sage\)/g,'var(--wa)').replace(/var\(--sage-m\)/g,'#a9bfa3').replace(/var\(--sage-d\)/g,'#36513a').replace(/var\(--rose\)/g,'#c99a96').replace(/var\(--gold\)/g,'var(--wc)')}
+ <text x="200" y="185" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="40" fill="var(--wa)">&amp;</text></svg>`}
+const ring=(pct)=>{const r=46,c=2*Math.PI*r;return `<svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--sage-s)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--sage)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*pct} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)" font-family="DM Sans">${Math.round(pct*100)}%</text></svg>`};
+const swatch=(pat,w=60,h=80)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect width="${w}" height="${h}" rx="8" fill="url(#pat-${pat})"/></svg>`;
+const fabImg=f=>f.img?`<img class="im" src="${esc(f.img)}" alt="${esc(f.name)}">`:`<svg class="im" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${esc(f.name)}"><rect width="100" height="100" fill="url(#pat-${esc(f.pat||'lace')})"/></svg>`;
+const ICON={budget:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>',
+ website:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4M9 12c1-2 5-2 6 0"/></svg>',
+ aso:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7c3-4 13-4 16 0l-2 13H6z"/><path d="M8 7c2 3 6 3 8 0"/></svg>'};
+const MOD={budget:{name:'Budget Tracker',short:'Budget'},website:{name:'Wedding Website',short:'Website'},aso:{name:'Aso Ebi Campaign',short:'Aso Ebi'}};
+
+/* ---------- derived ---------- */
+const paidOf=e=>e.payments.reduce((a,p)=>a+(+p.amt||0),0);
+function bsum(d){const c=d.expenses.reduce((a,e)=>a+(+e.cost||0),0),p=d.expenses.reduce((a,e)=>a+paidOf(e),0);return{committed:c,paid:p,out:c-p,left:(+d.total||0)-c}}
+function estatus(e){const b=(+e.cost||0)-paidOf(e);if(b<=0)return['Paid','chip'];if(e.due&&daysTo(e.due)<0)return['Overdue','chip bad'];if(e.due&&daysTo(e.due)<=14)return['Due soon','chip gold'];return[paidOf(e)>0?'Part-paid':'Unpaid','chip plain']}
+const sold=(d,pk)=>d.orders.filter(o=>o.pkg===pk.id&&o.status==='paid').reduce((a,o)=>a+o.qty,0);
+const reserved=(d,pk)=>d.orders.filter(o=>o.pkg===pk.id).reduce((a,o)=>a+o.qty,0);
+const siteChecks=d=>[['Couple names',d.a&&d.b],['Wedding date',d.date],['Venue',d.venue],['Schedule',d.schedule.length],['Photos',d.photos.length],['Dress code',d.dress],['Published',d.published]];
+function progress(p){const d=p.data;
+ if(p.type==='budget'){const s=bsum(d);return s.committed?{pct:s.paid/s.committed,label:`${N(s.paid)} of ${N(s.committed)} paid`}:{pct:0,label:'No expenses yet'}}
+ if(p.type==='website'){const c=siteChecks(d),n=c.filter(x=>x[1]).length;return{pct:n/c.length,label:d.published?`Live · ${d.rsvps.length} RSVPs`:`${n} of ${c.length} steps done`}}
+ const tot=d.packages.reduce((a,k)=>a+(+k.qty||0),0),s=d.packages.reduce((a,k)=>a+sold(d,k),0);return{pct:tot?s/tot:0,label:tot?`${s} of ${tot} pieces paid for`:'No packages yet'}}
+
+/* ---------- seed demo ---------- */
+function seedDemo(){
+ let u=db.users.find(x=>x.email==='demo@thevow.ng');
+ if(!u){u={id:'udemo',name:'Tolulope Adeyemi',email:'demo@thevow.ng',phone:'0803 555 0142',pw:hash('demo1234')};db.users.push(u)}
+ db.session=u.id;
+ if(db.projects.some(p=>p.uid===u.id))return;
+ const ex=(vendor,cat,cost,paid,due,note)=>({id:id(),vendor,cat,cost,due,note:note||'',payments:paid?[{amt:paid,date:day(-40),note:'Deposit'}]:[]});
+ db.projects.push({id:'pbud1',uid:u.id,type:'budget',name:'Our wedding budget',created:day(-60),data:{total:18500000,date:day(110),
+  categories:['Venue','Catering','Photo & video','Decor','Attire','Music & MC','Cake & small chops','Logistics'],
+  expenses:[ex('Green Gate Pavilion','Venue',4500000,3000000,day(20)),ex('Ìbílẹ̀ Kitchens','Catering',3800000,1500000,day(-3),'Jollof, pounded yam, 450 guests'),ex('Lens & Lagoon Studio','Photo & video',1200000,1200000,''),ex('Petals by Ronke','Decor',2600000,800000,day(6)),ex('Adunni Couture','Attire',1500000,500000,day(30),'Reception dress + 2 fittings'),ex('Bolu Sounds & MC Femi','Music & MC',900000,0,day(45)),ex('Sugarcraft Ikeja','Cake & small chops',650000,650000,''),ex('RideEasy Shuttles','Logistics',400000,0,day(60))]}});
+ db.projects.push({id:'pweb1',uid:u.id,type:'website',name:'Tolu & Kunle website',created:day(-30),data:{template:'garden',a:'Tolu',b:'Kunle',date:day(110),venue:'Green Gate Pavilion',city:'Lekki, Lagos',
+  story:'We met at a friend\'s birthday in Yaba, argued about the best suya spot in Lagos, and have been settling that argument ever since.',
+  schedule:[{time:'4:00 pm',title:'Traditional engagement (Friday)',place:'Adeyemi family house, Ikeja GRA'},{time:'10:00 am',title:'Church ceremony',place:'St. Agnes Chapel, Lekki'},{time:'2:00 pm',title:'Reception',place:'Green Gate Pavilion, Lekki'}],
+  dress:'Engagement: family aso ebi in sage and gold. Reception: black tie with a touch of champagne.',colors:['#4a6a4c','#c9a96a','#f4ecdc'],photos:[],rsvpOn:true,published:true,slug:'tolu-and-kunle',hashtag:'#TolKun27',
+  rsvps:[{name:'Chiamaka Obi',email:'chiamaka@example.com',count:2,att:'yes',msg:'Can\'t wait!',at:day(-6)},{name:'Ibrahim Musa',email:'ibrahim@example.com',count:1,att:'yes',msg:'',at:day(-4)},{name:'Aunty Funmi',email:'funmi@example.com',count:3,att:'yes',msg:'We will come from Abeokuta',at:day(-2)},{name:'Segun Bello',email:'segun@example.com',count:1,att:'no',msg:'Abroad that week. Congratulations!',at:day(-1)}]}});
+ const o=(name,phone,pkg,qty,price,status,dd,addr,state)=>({id:id(),name,phone,email:name.split(' ')[0].toLowerCase()+'@example.com',address:addr,state,pkg,qty,amount:qty*price,status,ref:status==='paid'?'VOW-'+id().toUpperCase():'',at:day(dd)});
+ db.projects.push({id:'paso1',uid:u.id,type:'aso',name:"Bride's family aso ebi",created:day(-20),data:{title:"Tolu & Kunle · Bride's family",deadline:day(40),note:'Fabric delivery begins 4 weeks before the engagement. Lagos deliveries are free; other states pay dispatch on arrival.',
+  fabrics:[{name:'Sage damask gele',pat:'damask'},{name:'Champagne lace',pat:'lace'},{name:'Rose adire',pat:'adire'},{name:'Men\'s striped aso-oke',pat:'stripe'}],
+  packages:[{id:'k1',name:'Gele only',price:25000,qty:80},{id:'k2',name:'Lace + gele (women)',price:85000,qty:60},{id:'k3',name:'Aso-oke + fila (men)',price:70000,qty:50}],slug:'tolu-kunle-asoebi',
+  orders:[o('Ngozi Eze','0812 555 0110','k2',2,85000,'paid',-12,'14 Admiralty Way, Lekki','Lagos'),o('Bisi Alade','0703 555 0187','k1',3,25000,'paid',-10,'7 Ring Road','Oyo'),o('Hauwa Bello','0809 555 0133','k2',1,85000,'pending',-9,'22 Aminu Kano Cres, Wuse 2','FCT Abuja'),o('Emeka Nwosu','0816 555 0164','k3',2,70000,'paid',-8,'3 Trans-Amadi Rd','Rivers'),o('Folake Johnson','0802 555 0195','k2',1,85000,'paid',-7,'9 Allen Avenue, Ikeja','Lagos'),o('Tunde Bakare','0905 555 0121','k3',1,70000,'pending',-5,'18 Ogui Road','Enugu'),o('Kemi Adebayo','0814 555 0172','k1',4,25000,'paid',-3,'5 Bode Thomas St, Surulere','Lagos'),o('Yemi Oladipo','0701 555 0148','k2',2,85000,'pending',-1,'11 Agodi GRA','Oyo')]}});
+ db.outbox.push({id:id(),uid:u.id,to:'demo@thevow.ng',subject:'New Aso Ebi order: Yemi Oladipo (2 × Lace + gele)',body:'Reserved, awaiting payment.',kind:'order',at:day(-1)+'T10:12:00Z',channel:'Email'},
+  {id:id(),uid:u.id,to:'demo@thevow.ng',subject:'RSVP: Segun Bello can\'t attend',body:'Message: Abroad that week. Congratulations!',kind:'rsvp',at:day(-1)+'T08:40:00Z',channel:'Email'},
+  {id:id(),uid:u.id,to:'demo@thevow.ng',subject:'Overdue: Ìbílẹ̀ Kitchens balance of ₦2,300,000',body:'The deadline passed 3 days ago.',kind:'overdue',at:day(-2)+'T07:00:00Z',channel:'Email'});
+}
+
+/* ---------- shells ---------- */
+const proto='<div class="proto">Prototype for review · data stays in this browser · payments and emails are simulated</div>';
+function pubNav(){const u=me();return `${proto}<nav class="nav"><div class="in band" style="padding-block:12px"><a class="logo" href="#">${logoMark()}<span>thevow<small>wedding planner</small></span></a>
+ <div class="links"><a class="hide-s" href="#features">Features</a><a class="hide-s" href="#how">How it works</a>${u?'<a class="btn sm" href="#app">My dashboard</a>':'<a href="#login">Log in</a><a class="btn sm" href="#signup">Get started</a>'}</div></div></nav>`}
+function logoMark(){return `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 32V16a12 12 0 0 1 24 0v16" fill="none" stroke="var(--sage)" stroke-width="2.4"/><ellipse cx="9" cy="9" rx="3" ry="6" fill="var(--sage-m)" transform="rotate(-40 9 9)"/><ellipse cx="25" cy="9" rx="3" ry="6" fill="var(--sage-m)" transform="rotate(40 25 9)"/><circle cx="17" cy="4" r="3" fill="var(--gold)"/><circle cx="17" cy="22" r="4" fill="var(--rose)"/></svg>`}
+function appNav(active){const u=me();const L=(h,t)=>`<a href="#${h}" class="${active===h?'on':''}">${t}</a>`;
+ return `${proto}<nav class="nav"><div class="in band" style="padding-block:12px"><a class="logo" href="#app">${logoMark()}<span>thevow</span></a>
+ <div class="links">${L('app','Dashboard')}${L('notifications','Notifications')}${L('setup','Setup')}<span class="muted small hide-s">${esc(u.name.split(' ')[0])}</span><button class="link" data-act="logout">Log out</button></div></div></nav>`}
+function footer(){return `<footer class="band"><div class="wrap"><div><a class="logo" href="#">${logoMark()}<span>thevow</span></a><p style="margin-top:10px;max-width:30em">Budgets, wedding websites and aso ebi in one calm place. Made for Nigerian weddings, from the introduction to the thanksgiving.</p></div>
+ <div><h4>Product</h4><a href="#features">Budget tracker</a><a href="#features">Website builder</a><a href="#features">Aso ebi organiser</a></div>
+ <div><h4>Account</h4><a href="#signup">Create account</a><a href="#login">Log in</a><a href="#" data-act="demo">Try the demo</a></div>
+ <div><h4>Contact</h4><p>hello@thevow.ng</p><p>+234 803 555 0100</p><p>Lagos, Nigeria</p></div></div>
+ <p class="wrap" style="margin-top:24px">© 2026 thevow. Sample contact details for the prototype.</p></footer>`}
+
+/* ---------- landing ---------- */
+function landing(){
+ const pv=bsum({total:18500000,expenses:[{cost:15550000,payments:[{amt:7650000}]}]});
+ return pubNav()+`<header class="hero band"><div class="wrap">
+ <div><h1>Plan the wedding. Keep the joy.</h1>
+ <p class="lead">One quiet place to track every naira, build a wedding website your guests will love, and run your aso ebi without a single spreadsheet or WhatsApp scramble.</p>
+ <div class="ctas"><a class="btn" href="#signup">Get started, it's free</a><a class="btn ghost" href="#features">Explore features</a></div>
+ <div class="trust"><span><b>3 tools</b>, use one or all</span><span><b>Paystack</b> payments for aso ebi</span><span><b>Email</b> reminders built in</span></div></div>
+ <div>${heroArt()}</div></div></header>
+
+ <section class="band" id="features"><div class="wrap">
+ <h2 style="max-width:16em">Three tools that work on their own, and better together</h2>
+ <p class="muted" style="margin-top:10px;max-width:40em">Start with whichever part of the planning is keeping you up at night. Nothing forces you into the other two.</p></div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap mod">
+  <div class="showcase"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ring(pv.paid/pv.committed)}<div><span class="muted small">Total budget</span><div class="serif" style="font-size:34px">${N(18500000)}</div><span class="chip">${N(pv.left)} unallocated</span></div></div>
+  <div class="stackbar" style="margin-top:18px"><i style="width:41%;background:var(--sage)"></i><i style="width:43%;background:var(--gold)"></i></div>
+  <div class="legend"><span style="--c:var(--sage)">Paid ${N(7650000)}</span><span style="--c:var(--gold)">Owed to vendors ${N(7900000)}</span><span style="--c:var(--line)">Free</span></div>
+  <div class="remind" style="margin-top:16px"><div class="it"><span><b>Ìbílẹ̀ Kitchens</b><br><span class="small muted">Catering balance · 3 days overdue</span></span><span class="chip bad">${N(2300000)}</span></div><div class="it"><span><b>Petals by Ronke</b><br><span class="small muted">Decor · due in 6 days</span></span><span class="chip gold">${N(1800000)}</span></div></div></div>
+  <div><p class="tag">Budget tracker</p><h2>Know where every naira is going</h2><ul><li>Set one overall budget and split it into categories</li><li>Add vendors, record deposits and part-payments</li><li>Balances and remaining budget update themselves</li><li>Deadline reminders by email before money is due</li></ul><a class="btn" href="#signup">Create a budget</a></div>
+ </div></section>
+
+ <section class="band" style="background:var(--ivory)"><div class="wrap mod flip">
+  <div class="showcase" style="background:var(--surface);display:grid;place-items:center"><div class="phone" style="height:460px;width:min(100%,280px)"><div class="scr">${siteHTML(sampleSite(),{})}</div></div></div>
+  <div><p class="tag">Wedding website builder</p><h2>A beautiful website in an evening, no code</h2><ul><li>Pick a template, add your names, date and venue</li><li>Schedules for the introduction, church and reception</li><li>Photos, dress code and colours of the day</li><li>RSVP form that emails you every response</li><li>A shareable link to drop in the family group chat</li></ul><a class="btn" href="#signup">Build my website</a></div>
+ </div></section>
+
+ <section class="band"><div class="wrap mod">
+  <div class="showcase"><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">${['damask','lace','adire','stripe'].map(p=>swatch(p,96,130)).join('')}</div>
+  <div class="pkg" style="margin-top:14px"><span><b>Lace + gele (women)</b><br><span class="small muted">38 of 60 paid</span></span><b class="nowrap">${N(85000)}</b></div>
+  <div class="pkg" style="border:0"><span><b>Aso-oke + fila (men)</b><br><span class="small muted">21 of 50 paid</span></span><b class="nowrap">${N(70000)}</b></div>
+  <div class="sharebox"><code>thevow.ng/a/tolu-kunle-asoebi</code><span class="chip">Paystack</span></div></div>
+  <div><p class="tag">Aso ebi organiser & tracker</p><h2>Sell your aso ebi with one link</h2><ul><li>Upload fabric photos and set package prices</li><li>Guests order with their name, phone and delivery address</li><li>Paystack payments verified automatically</li><li>A live register of who has paid and who hasn't</li><li>Polite reminders to guests who reserved but haven't paid</li></ul><a class="btn" href="#signup">Start a campaign</a></div>
+ </div></section>
+
+ <section class="band" id="how" style="background:var(--ivory)"><div class="wrap"><h2>From sign up to sorted in four steps</h2>
+ <div class="steps">${[['Sign up','Just your name, email, phone and a password. No wedding details yet.'],['Pick a tool','Budget, website or aso ebi. Start with one.'],['Quick setup','Each tool asks only what it needs: a budget figure, a template, a campaign name.'],['Manage','Track, share and get reminders. Come back to add more whenever.']].map((s,i)=>`<div class="card"><b>${i+1}</b><h3 style="font-size:22px;margin:6px 0">${s[0]}</h3><p class="muted small">${s[1]}</p></div>`).join('')}</div></div></section>
+
+ <section class="cta-band band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center"><div><h2>Ready when you are</h2><p style="margin-top:8px;opacity:.9">Free to start. Look around the demo first if you like.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#signup">Get started</a><button class="btn" data-act="demo" style="background:transparent;color:var(--on-sage)">Explore the demo</button></div></div></section>
+ ${footer()}`}
+function sampleSite(){return{template:'garden',a:'Amaka',b:'Dayo',date:day(160),venue:'Oak Lawn Gardens',city:'Ikoyi, Lagos',story:'',schedule:[{time:'11:00 am',title:'Church ceremony',place:'Holy Trinity, Ikoyi'},{time:'2:00 pm',title:'Reception',place:'Oak Lawn Gardens'}],dress:'Sage and gold',colors:['#4a6a4c','#c9a96a'],photos:[],rsvpOn:true,rsvps:[]}}
+
+/* ---------- auth ---------- */
+function auth(mode){const s=mode==='signup';
+ return pubNav()+`<section class="auth"><div class="side">${heroArt()}</div><div class="form"><form data-form="${mode}" novalidate>
+ <h2>${s?'Create your account':'Welcome back'}</h2><p class="muted" style="margin:8px 0 22px">${s?'Four details and you are in. Wedding details come later.':'Log in to your planning dashboard.'}</p>
+ ${s?`<div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>`:''}
+ <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+ ${s?`<div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0803 555 0123" required></div>`:''}
+ <div class="field"><label for="f-pw">Password</label><input id="f-pw" name="pw" type="password" autocomplete="${s?'new-password':'current-password'}" required>${s?'<p class="small muted" style="margin-top:4px">At least 8 characters.</p>':''}</div>
+ <div class="err" id="ferr" role="alert"></div>
+ <button class="btn" style="width:100%;margin-top:8px">${s?'Create account':'Log in'}</button>
+ <p class="small muted" style="margin-top:16px">${s?'Already have an account? <a href="#login">Log in</a>':'New here? <a href="#signup">Create an account</a>'} · <button type="button" class="link small" data-act="demo">Use the demo account</button></p>
+ </form></div></section>`}
+
+/* ---------- dashboard ---------- */
+function dashboard(){const u=me(),ps=mine();
+ const h=new Date().getHours(),greet=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ const bud=ps.filter(p=>p.type==='budget'),over=bud.flatMap(p=>p.data.expenses.filter(e=>estatus(e)[0]==='Overdue'));
+ const pend=ps.filter(p=>p.type==='aso').flatMap(p=>p.data.orders.filter(o=>o.status!=='paid'));
+ const rs=ps.filter(p=>p.type==='website').reduce((a,p)=>a+p.data.rsvps.length,0);
+ const mc=(t,desc,pic)=>{const n=ps.filter(p=>p.type===t).length;return `<div class="card modcard"><div class="pic">${pic}</div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${MOD[t].name}</h3>${n?`<span class="chip">${n} project${n>1?'s':''}</span>`:''}</div><p>${desc}</p><button class="btn" data-act="new" data-t="${t}">Create ${t==='aso'?'a campaign':t==='budget'?'a budget':'a website'}</button></div>`};
+ return appNav('app')+`<main class="band"><div class="wrap">
+ <div class="phead"><div><h1 style="font-size:clamp(34px,4.5vw,48px)">${greet}, ${esc(u.name.split(' ')[0])}</h1><p class="muted" style="margin-top:6px">Choose a tool to start a project, or pick up where you left off.</p></div></div>
+ ${ps.length?`<div class="stats" style="margin-bottom:26px"><div class="stat"><span>Overdue vendor payments</span><b style="${over.length?'color:var(--bad)':''}">${over.length}</b></div><div class="stat"><span>Aso ebi orders awaiting payment</span><b>${pend.length}</b></div><div class="stat"><span>RSVPs received</span><b>${rs}</b></div><div class="stat"><span>Active projects</span><b>${ps.length}</b></div></div>`:''}
+ <div class="modules">${mc('budget','Set a budget, add vendors, record payments and see what is left.',`<div style="display:flex;align-items:center;gap:10px">${ring(.62)}</div>`)}
+ ${mc('website','Pick a template, add your details and share one link with guests.',`<div style="width:120px;height:120px;border-radius:12px;overflow:hidden;border:4px solid #23272a;margin-top:30px"><div class="wsite" style="transform:scale(.3);transform-origin:top left;width:400px">${siteHTML(sampleSite(),{})}</div></div>`)}
+ ${mc('aso','Upload fabrics, set prices, share an order link, collect payments.',`<div style="display:flex;gap:8px">${['damask','lace','adire'].map(p=>swatch(p,52,92)).join('')}</div>`)}</div>
+ <div class="sec"><h3>Your projects</h3>${ps.length?`<div class="plist">${ps.map(prow).join('')}</div>`:`<div class="card empty"><h3>No projects yet</h3><p>Pick one of the three tools above. You can add the others any time, or never.</p></div>`}</div>
+ </div></main>`}
+function prow(p){const g=progress(p);return `<div class="prow"><div class="ic">${ICON[p.type]}</div><div><h4>${esc(p.name)}</h4><span class="small muted">${MOD[p.type].name} · ${esc(g.label)}</span></div>
+ <div class="pm"><div class="meter" role="img" aria-label="${Math.round(g.pct*100)}% progress"><i style="width:${Math.min(100,g.pct*100)}%"></i></div></div>
+ <div class="acts"><a class="btn sm" href="#p-${p.id}">Open</a><button class="link small" data-act="rename" data-p="${p.id}">Rename</button><button class="link small" style="color:var(--bad)" data-act="del" data-p="${p.id}">Delete</button></div></div>`}
+
+/* ---------- budget ---------- */
+function budgetView(p){const d=p.data,s=bsum(d),T=+d.total||0,base=Math.max(T,s.committed)||1;
+ const cats=d.categories.map(c=>{const ex=d.expenses.filter(e=>e.cat===c);return{c,cost:ex.reduce((a,e)=>a+(+e.cost||0),0),paid:ex.reduce((a,e)=>a+paidOf(e),0)}});
+ const cmax=Math.max(1,...cats.map(c=>c.cost));
+ const due=d.expenses.filter(e=>(+e.cost-paidOf(e))>0&&e.due).sort((a,b)=>a.due.localeCompare(b.due));
+ return appNav('')+`<main class="band"><div class="wrap">${head(p,`Wedding on ${fmtD(d.date)}`,`<button class="btn ghost sm" data-act="bset" data-p="${p.id}">Budget settings</button><button class="btn ghost sm" data-act="export" data-what="budget report">Export</button><button class="btn sm" data-act="addexp" data-p="${p.id}">Add expense</button>`)}
+ <div class="stats"><div class="stat"><span>Total budget</span><b>${N(T)}</b></div><div class="stat"><span>Committed to vendors</span><b>${N(s.committed)}</b></div><div class="stat"><span>Paid so far</span><b style="color:var(--sage)">${N(s.paid)}</b></div><div class="stat"><span>Outstanding balances</span><b style="color:var(--gold)">${N(s.out)}</b></div><div class="stat"><span>${s.left<0?'Over budget by':'Not yet allocated'}</span><b style="${s.left<0?'color:var(--bad)':''}">${N(Math.abs(s.left))}</b></div></div>
+ <div class="card sec"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>${s.left<0?'Commitments exceed the budget':`${Math.round(s.paid/(T||1)*100)}% of the budget is paid`}</h3><span class="muted small">${due.length} payment${due.length===1?'':'s'} still to make</span></div>
+ <div class="stackbar" style="margin-top:14px"><i style="width:${s.paid/base*100}%;background:var(--sage)"></i><i style="width:${s.out/base*100}%;background:var(--gold)"></i>${s.left<0?'':''}</div>
+ <div class="legend"><span style="--c:var(--sage)">Paid ${N(s.paid)}</span><span style="--c:var(--gold)">Owed ${N(s.out)}</span><span style="--c:var(--ivory)">Unallocated ${N(Math.max(0,s.left))}</span></div></div>
+ <div class="two sec"><div class="card"><h3 style="margin-bottom:8px">Spending by category</h3>${cats.map(c=>`<div class="catrow"><span>${esc(c.c)}</span><div class="tr"><i style="width:${c.cost/cmax*100}%;background:var(--gold-s);border:1px solid var(--gold)"></i><i style="width:${c.paid/cmax*100}%;background:var(--sage)"></i></div><span class="num nowrap">${N(c.cost)}</span></div>`).join('')}
+ <p class="small muted" style="margin-top:8px">Green is paid, the gold outline is the full amount agreed.</p></div>
+ <div class="card"><h3 style="margin-bottom:12px">Payment deadlines</h3>${due.length?`<div class="remind">${due.slice(0,6).map(e=>{const n=daysTo(e.due);return `<div class="it"><span><b>${esc(e.vendor)}</b><br><span class="small muted">${n<0?`${-n} day${n===-1?'':'s'} overdue`:n===0?'Due today':`Due in ${n} day${n===1?'':'s'}`} · ${fmtD(e.due)}</span></span><span style="text-align:right"><span class="${n<0?'chip bad':'chip gold'}">${N(+e.cost-paidOf(e))}</span><br><button class="link small" data-act="pay" data-p="${p.id}" data-e="${e.id}">Record payment</button></span></div>`}).join('')}</div>`:'<p class="muted">Nothing outstanding. Lovely.</p>'}
+ <p class="small muted" style="margin-top:12px">${autoOn('payDue')?'Email reminders go out 7 days and 1 day before each deadline.':'Payment reminders are switched off in Notifications.'}</p></div></div>
+ <div class="sec"><h3>Vendors & expenses</h3>${d.expenses.length?`<div class="card tblcard scroll"><table class="stack"><thead><tr><th>Vendor</th><th>Category</th><th class="r">Agreed</th><th class="r">Paid</th><th class="r">Balance</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>
+ ${d.expenses.map(e=>{const st=estatus(e),b=+e.cost-paidOf(e);return `<tr><td data-l="Vendor"><b>${esc(e.vendor)}</b>${e.note?`<br><span class="small muted">${esc(e.note)}</span>`:''}</td><td data-l="Category">${esc(e.cat)}</td><td data-l="Agreed" class="r num nowrap">${N(e.cost)}</td><td data-l="Paid" class="r num nowrap">${N(paidOf(e))}</td><td data-l="Balance" class="r num nowrap"><b>${N(b)}</b></td><td data-l="Deadline" class="nowrap">${fmtD(e.due)}</td><td data-l="Status"><span class="${st[1]}">${st[0]}</span></td><td data-l="" class="nowrap">${b>0?`<button class="link small" data-act="pay" data-p="${p.id}" data-e="${e.id}">Pay</button>`:''}<button class="link small" data-act="editexp" data-p="${p.id}" data-e="${e.id}">Edit</button><button class="link small" style="color:var(--bad)" data-act="delexp" data-p="${p.id}" data-e="${e.id}">Remove</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="card empty"><h3>Add your first vendor</h3><p>Venue, caterer, photographer… record what you agreed and any deposit paid.</p><button class="btn" style="margin-top:14px" data-act="addexp" data-p="${p.id}">Add expense</button></div>`}</div>
+ </div></main>`}
+function head(p,sub,acts){return `<div class="phead"><div><p class="crumb"><a href="#app">Dashboard</a> / ${MOD[p.type].short}</p><h1 style="font-size:clamp(32px,4.2vw,46px)">${esc(p.name)} <button class="link small" data-act="rename" data-p="${p.id}">Rename</button></h1><p class="muted" style="margin-top:4px">${sub}</p></div><div class="acts">${acts}</div></div>`}
+
+/* ---------- website ---------- */
+function siteHTML(d,o){const cd=d.date?Math.max(0,daysTo(d.date)):null,yes=d.rsvps.filter(r=>r.att==='yes').reduce((a,r)=>a+(+r.count||1),0);
+ return `<div class="wsite t-${esc(d.template)}${o.full?' full':''}">
+ <header class="ws-hero">${d.photos[0]?`<img class="cv" src="${esc(d.photos[0])}" alt="${esc(d.a)} and ${esc(d.b)}">`:coverArt()}
+ <div class="ws-t"><p>Together with their families</p><h1>${esc(d.a||'Partner one')} &amp; ${esc(d.b||'Partner two')}</h1><p>${longD(d.date)}</p><p>${esc(d.venue||'Venue to be confirmed')}${d.city?', '+esc(d.city):''}</p></div></header>
+ ${cd!==null?`<div class="ws-cd"><div><b>${cd}</b><span>days to go</span></div><div><b>${d.schedule.length}</b><span>events</span></div>${yes?`<div><b>${yes}</b><span>guests coming</span></div>`:''}</div>`:''}
+ ${d.story?`<section class="ws-s"><h2>Our story</h2><p style="text-align:center">${esc(d.story)}</p></section>`:''}
+ ${d.schedule.length?`<section class="ws-s"><h2>The day</h2><div class="ws-sch">${d.schedule.map(e=>`<div class="tm">${esc(e.time)}</div><div class="ev"><b>${esc(e.title)}</b><br><span style="font-size:14px;opacity:.75">${esc(e.place)}</span></div>`).join('')}</div></section>`:''}
+ ${d.dress?`<section class="ws-s"><h2>Dress code</h2><p style="text-align:center">${esc(d.dress)}</p>${(d.colors||[]).length?`<div class="ws-dots">${d.colors.map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</div>`:''}</section>`:''}
+ ${d.photos.length>1?`<section class="ws-s"><h2>Moments</h2><div class="ws-gal">${d.photos.slice(1).map(s=>`<img src="${esc(s)}" alt="">`).join('')}</div></section>`:''}
+ ${d.rsvpOn?`<section class="ws-s" id="rsvp"><h2>RSVP</h2>${o.form?rsvpForm(o.pid):`<p style="text-align:center;font-size:14px">Kindly let us know if you can make it.</p><div style="margin-top:12px"><span class="btn">Respond</span></div>`}</section>`:''}
+ <p style="text-align:center;padding:22px;font-size:13px;opacity:.7">${esc(d.hashtag||'')} · Made with thevow</p></div>`}
+function rsvpForm(pid){return `<form data-form="rsvp" data-p="${pid}"><div class="field"><label for="r-n">Your name</label><input id="r-n" name="name" required></div><div class="field"><label for="r-e">Email</label><input id="r-e" name="email" type="email" required></div>
+ <div class="row2"><div class="field"><label for="r-a">Will you attend?</label><select id="r-a" name="att"><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></div><div class="field"><label for="r-c">Number of guests</label><select id="r-c" name="count"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+ <div class="field"><label for="r-m">Message for the couple (optional)</label><textarea id="r-m" name="msg"></textarea></div><button class="btn">Send RSVP</button></form>`}
+function websiteView(p){const d=p.data,t=ui.tab;const tab=(k,l)=>`<button class="${t===k?'on':''}" data-act="tab" data-k="${k}">${l}</button>`;
+ const link='thevow.ng/w/'+d.slug;
+ let body='';
+ if(t==='details')body=`<div class="row2"><div class="field"><label for="w-a">Partner one</label><input id="w-a" data-bind="a" value="${esc(d.a)}"></div><div class="field"><label for="w-b">Partner two</label><input id="w-b" data-bind="b" value="${esc(d.b)}"></div></div>
+ <div class="row2"><div class="field"><label for="w-d">Wedding date</label><input id="w-d" type="date" data-bind="date" value="${esc(d.date)}"></div><div class="field"><label for="w-h">Hashtag</label><input id="w-h" data-bind="hashtag" value="${esc(d.hashtag)}"></div></div>
+ <div class="row2"><div class="field"><label for="w-v">Venue</label><input id="w-v" data-bind="venue" value="${esc(d.venue)}"></div><div class="field"><label for="w-c">Area / city</label><input id="w-c" data-bind="city" value="${esc(d.city)}"></div></div>
+ <div class="field"><label for="w-s">Your story (optional)</label><textarea id="w-s" data-bind="story">${esc(d.story)}</textarea></div>
+ <div class="field"><label for="w-dc">Dress code & extra information</label><textarea id="w-dc" data-bind="dress">${esc(d.dress)}</textarea></div>
+ <div class="field"><label>Colours of the day</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${(d.colors||[]).map((c,i)=>`<input type="color" aria-label="Colour ${i+1}" data-color="${i}" value="${esc(c)}" style="width:52px;padding:4px">`).join('')}${(d.colors||[]).length<4?'<button class="btn ghost sm" data-act="addcolor">Add colour</button>':''}${(d.colors||[]).length?'<button class="link small" data-act="rmcolor">Remove last</button>':''}</div></div>
+ <label class="toggle" style="border:0"><input type="checkbox" data-bind="rsvpOn" ${d.rsvpOn?'checked':''}><span>Show an RSVP form on the website</span></label>`;
+ if(t==='schedule')body=`<p class="muted small" style="margin-bottom:12px">Add each event: introduction, traditional engagement, church, court, reception, after-party.</p>${d.schedule.map((e,i)=>`<div class="sched"><input aria-label="Time" data-sch="${i}" data-f="time" value="${esc(e.time)}" placeholder="2:00 pm"><input aria-label="Event" data-sch="${i}" data-f="title" value="${esc(e.title)}" placeholder="Reception"><input class="pl" aria-label="Location" data-sch="${i}" data-f="place" value="${esc(e.place)}" placeholder="Venue, area"><button class="btn ghost sm" aria-label="Remove event" data-act="rmsch" data-i="${i}">✕</button></div>`).join('')}<button class="btn ghost sm" data-act="addsch">Add event</button>`;
+ if(t==='photos')body=`<p class="muted small" style="margin-bottom:12px">The first photo becomes your cover. Up to 7 photos; we resize them for fast loading.</p><div class="photos">${d.photos.map((s,i)=>`<div class="ph"><img src="${esc(s)}" alt="Photo ${i+1}"><button class="x" aria-label="Remove photo" data-act="rmphoto" data-i="${i}">✕</button></div>`).join('')}${d.photos.length<7?`<label class="ph" for="w-up" style="cursor:pointer;margin:0">Add photo<input id="w-up" type="file" accept="image/*" data-up="photo" hidden></label>`:''}</div>`;
+ if(t==='template')body=`<div class="tpls">${[['garden','Garden','#e7eee3','#4a6a4c'],['champagne','Champagne','#f4ecdc','#8a6b3a'],['blush','Blush','#f6e8e5','#9a625e']].map(x=>`<button class="tpl ${d.template===x[0]?'on':''}" data-act="tpl" data-k="${x[0]}"><div class="sw" style="background:${x[2]};display:grid;place-items:center;font:600 26px 'Cormorant Garamond',serif;color:${x[3]}">A &amp; B</div>${x[1]}</button>`).join('')}</div><p class="muted small" style="margin-top:12px">Switching templates keeps everything you have written.</p>`;
+ if(t==='rsvps'){const y=d.rsvps.filter(r=>r.att==='yes');body=`<div class="stats" style="margin-bottom:14px"><div class="stat"><span>Responses</span><b>${d.rsvps.length}</b></div><div class="stat"><span>Guests attending</span><b>${y.reduce((a,r)=>a+(+r.count||1),0)}</b></div><div class="stat"><span>Declined</span><b>${d.rsvps.length-y.length}</b></div></div>
+ ${d.rsvps.length?`<div class="scroll"><table class="stack"><thead><tr><th>Guest</th><th>Reply</th><th class="r">Party</th><th>Message</th></tr></thead><tbody>${d.rsvps.map(r=>`<tr><td data-l="Guest"><b>${esc(r.name)}</b><br><span class="small muted">${esc(r.email)}</span></td><td data-l="Reply"><span class="${r.att==='yes'?'chip':'chip rose'}">${r.att==='yes'?'Attending':'Declined'}</span></td><td data-l="Party" class="r">${esc(r.count)}</td><td data-l="Message" class="small">${esc(r.msg)||'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No responses yet. Share your link to start receiving RSVPs.</p>'}
+ <button class="btn ghost sm" style="margin-top:12px" data-act="export" data-what="guest list and RSVPs">Export guest list</button>`}
+ const checks=siteChecks(d);
+ return appNav('')+`<main class="band"><div class="wrap">${head(p,d.published?`Live at ${esc(link)}`:'Draft, not yet published',`<a class="btn ghost sm" href="#site-${p.id}">Preview full site</a>${d.published?`<button class="btn ghost sm" data-act="unpub" data-p="${p.id}">Unpublish</button>`:''}<button class="btn sm" data-act="publish" data-p="${p.id}">${d.published?'Share link':'Publish website'}</button>`)}
+ <div class="builder"><div><div class="card"><div class="tabs">${tab('details','Details')}${tab('schedule','Schedule')}${tab('photos','Photos')}${tab('template','Template')}${tab('rsvps',`RSVPs (${d.rsvps.length})`)}</div><div id="ed">${body}</div></div>
+ <div class="card sec"><h3 style="margin-bottom:10px">Checklist</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${checks.map(c=>`<span class="${c[1]?'chip':'chip plain'}">${c[1]?'✓ ':''}${c[0]}</span>`).join('')}</div></div></div>
+ <div class="pv"><p class="small muted" style="margin-bottom:8px;text-align:center">Live preview · updates as you type</p><div class="phone"><div class="scr" id="pv">${siteHTML(d,{})}</div></div></div></div></div></main>`}
+function sitePublic(p){if(!p||(!p.data.published&&p.uid!==db.session))return pubNav()+`<main class="band empty"><h2>This wedding website isn't published yet</h2><p style="margin-top:8px">Check the link with the couple.</p></main>`;
+ const owner=p.uid===db.session;return (owner?`<div class="proto">${p.data.published?'Guest view':'Preview, not yet published'} of ${esc('thevow.ng/w/'+p.data.slug)} · <a href="#p-${p.id}">Back to builder</a></div>`:proto)+siteHTML(p.data,{full:1,form:1,pid:p.id})}
+
+/* ---------- aso ebi ---------- */
+function asoView(p){const d=p.data,f=ui.filter;
+ const paid=d.orders.filter(o=>o.status==='paid'),pend=d.orders.filter(o=>o.status!=='paid');
+ const tot=d.packages.reduce((a,k)=>a+(+k.qty||0),0),sp=d.packages.reduce((a,k)=>a+sold(d,k),0);
+ const rows=d.orders.filter(o=>f==='all'||(f==='paid'?o.status==='paid':o.status!=='paid'));
+ const pk=k=>d.packages.find(x=>x.id===k)||{name:'Removed package'};
+ return appNav('')+`<main class="band"><div class="wrap">${head(p,`Orders close ${fmtD(d.deadline)}`,`<a class="btn ghost sm" href="#order-${p.id}">Open guest order page</a><button class="btn ghost sm" data-act="export" data-what="guest register and payment records">Export register</button><button class="btn sm" data-act="share" data-p="${p.id}">Share order link</button>`)}
+ <div class="sharebox" style="margin-bottom:18px"><code>thevow.ng/a/${esc(d.slug)}</code><button class="btn sm" data-act="copy" data-txt="https://thevow.ng/a/${esc(d.slug)}">Copy link</button></div>
+ <div class="stats"><div class="stat"><span>Collected via Paystack</span><b style="color:var(--sage)">${N(paid.reduce((a,o)=>a+o.amount,0))}</b></div><div class="stat"><span>Awaiting payment</span><b style="color:var(--gold)">${N(pend.reduce((a,o)=>a+o.amount,0))}</b></div><div class="stat"><span>Pieces paid for</span><b>${sp} / ${tot}</b></div><div class="stat"><span>Guests ordered</span><b>${d.orders.length}</b></div></div>
+ <div class="two sec"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px"><h3>Fabrics</h3><label class="btn ghost sm" style="margin:0" for="a-up">Upload fabric photo<input id="a-up" type="file" accept="image/*" data-up="fabric" hidden></label></div>
+ <div class="fabrics">${d.fabrics.map((x,i)=>`<div class="fab">${fabImg(x)}<div><span>${esc(x.name)}</span><button class="link small" aria-label="Remove ${esc(x.name)}" data-act="rmfab" data-i="${i}">✕</button></div></div>`).join('')||'<p class="muted">No fabrics yet. Upload a clear photo of each fabric.</p>'}</div></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px"><h3>Packages</h3><button class="btn ghost sm" data-act="pkg" data-p="${p.id}">Add package</button></div>
+ ${d.packages.map(k=>{const s=sold(d,k),r=reserved(d,k);return `<div class="pkg"><span><b>${esc(k.name)}</b><br><span class="small muted">${s} paid · ${r-s} reserved · ${Math.max(0,k.qty-r)} left of ${k.qty}</span><div class="meter" style="margin-top:6px"><i style="width:${k.qty?s/k.qty*100:0}%"></i></div></span><span style="text-align:right"><b class="nowrap">${N(k.price)}</b><br><button class="link small" data-act="pkg" data-p="${p.id}" data-k="${k.id}">Edit</button></span></div>`}).join('')||'<p class="muted">Add at least one package, e.g. "Gele only".</p>'}
+ <p class="small muted" style="margin-top:10px">${esc(d.note)}</p></div></div>
+ <div class="sec"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h3>Guest register</h3>${pend.length?`<button class="btn ghost sm" data-act="remindall" data-p="${p.id}">Remind ${pend.length} unpaid guest${pend.length>1?'s':''}</button>`:''}</div>
+ <div class="filter">${[['all',`All (${d.orders.length})`],['paid',`Paid (${paid.length})`],['pending',`Yet to pay (${pend.length})`]].map(x=>`<button class="${f===x[0]?'on':''}" data-act="filter" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>
+ ${rows.length?`<div class="card tblcard scroll"><table class="stack"><thead><tr><th>Guest</th><th>Package</th><th class="r">Qty</th><th class="r">Amount</th><th>Delivery address</th><th>Payment</th><th></th></tr></thead><tbody>${rows.map(o=>`<tr><td data-l="Guest"><b>${esc(o.name)}</b><br><span class="small muted nowrap">${esc(o.phone)}</span></td><td data-l="Package">${esc(pk(o.pkg).name)}</td><td data-l="Qty" class="r">${o.qty}</td><td data-l="Amount" class="r num nowrap">${N(o.amount)}</td><td data-l="Address" class="small">${esc(o.address)}, ${esc(o.state)}</td><td data-l="Payment">${o.status==='paid'?`<span class="chip">Paid</span><br><span class="small muted">${esc(o.ref)}</span>`:'<span class="chip gold">Yet to pay</span>'}</td><td data-l="">${o.status!=='paid'?`<button class="link small" data-act="remind1" data-p="${p.id}" data-o="${o.id}">Remind</button><button class="link small" data-act="offline" data-p="${p.id}" data-o="${o.id}">Paid by transfer</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<div class="card empty"><h3>No orders here yet</h3><p>Share your order link in the family WhatsApp group. Orders appear here as they come in.</p></div>`}</div>
+ </div></main>`}
+function orderPublic(p){if(!p)return pubNav()+'<main class="band empty"><h2>This order link is not active</h2></main>';const d=p.data,owner=p.uid===db.session;
+ const left=k=>Math.max(0,k.qty-reserved(d,k));
+ return (owner?`<div class="proto">Guest view of thevow.ng/a/${esc(d.slug)} · <a href="#p-${p.id}">Back to campaign</a></div>`:proto)+`<main class="band" style="background:var(--ivory)"><div class="wrap" style="max-width:980px">
+ <p class="tag">Aso ebi order</p><h1 style="font-size:clamp(36px,5vw,54px)">${esc(d.title)}</h1><p class="muted" style="margin-top:8px">Orders close ${longD(d.deadline)}. ${esc(d.note)}</p>
+ <div class="fabrics sec">${d.fabrics.map(x=>`<div class="fab">${fabImg(x)}<div><span>${esc(x.name)}</span></div></div>`).join('')}</div>
+ <form class="card sec" data-form="order" data-p="${p.id}"><h3 style="margin-bottom:12px">Choose your package</h3><div class="pickpkg">${d.packages.map((k,i)=>`<label><input type="radio" name="pkg" value="${k.id}" ${i===0?'checked':''} ${left(k)?'':'disabled'}><span><b>${esc(k.name)}</b><br><span class="small muted">${left(k)?left(k)+' left':'Sold out'}</span></span><b class="nowrap">${N(k.price)}</b></label>`).join('')}</div>
+ <div class="row2" style="margin-top:16px"><div class="field"><label for="o-q">Quantity</label><select id="o-q" name="qty">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select></div><div class="field"><label for="o-n">Full name</label><input id="o-n" name="name" autocomplete="name" required></div></div>
+ <div class="row2"><div class="field"><label for="o-p">Phone number</label><input id="o-p" name="phone" type="tel" autocomplete="tel" required></div><div class="field"><label for="o-e">Email (for your receipt)</label><input id="o-e" name="email" type="email" autocomplete="email" required></div></div>
+ <div class="row2"><div class="field"><label for="o-a">Delivery address</label><input id="o-a" name="address" autocomplete="street-address" required></div><div class="field"><label for="o-s">State</label><select id="o-s" name="state">${['Lagos','FCT Abuja','Oyo','Ogun','Rivers','Enugu','Anambra','Kano','Kaduna','Delta','Edo','Kwara','Osun','Ondo','Imo','Abia','Other'].map(s=>`<option>${s}</option>`).join('')}</select></div></div>
+ <div class="err" id="oerr" role="alert"></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px"><button class="btn" name="mode" value="pay">Pay now with Paystack</button><button class="btn ghost" name="mode" value="later">Reserve, pay later</button></div>
+ <p class="small muted" style="margin-top:10px">Payments are processed by Paystack. Your card details never touch this site.</p></form></div></main>`}
+
+/* ---------- notifications & setup ---------- */
+function notifications(){const ps=mine(),u=me();
+ const sched=ps.filter(p=>p.type==='budget').flatMap(p=>p.data.expenses.filter(e=>e.due&&(+e.cost-paidOf(e))>0&&daysTo(e.due)>=0&&daysTo(e.due)<=30).map(e=>({e,p}))).sort((a,b)=>a.e.due.localeCompare(b.e.due));
+ const out=db.outbox.filter(m=>m.uid===db.session);
+ return appNav('notifications')+`<main class="band"><div class="wrap"><h1 style="font-size:clamp(34px,4.5vw,46px)">Notifications</h1><p class="muted" style="margin:6px 0 22px">Emails go to ${esc(u.email)}. WhatsApp Business is planned as a second channel; every notification is already stored with a channel field so it can be added without changes here.</p>
+ <div class="two"><div><div class="card"><h3 style="margin-bottom:6px">Coming up</h3>${sched.length?sched.map(({e,p})=>{const n=daysTo(e.due),send=n>7?day(n-7):n>1?day(n-1):today;return `<div class="toggle" style="justify-content:space-between"><span><b>${esc(e.vendor)}</b> · ${N(+e.cost-paidOf(e))}<br><span class="small muted">${esc(p.name)} · due ${fmtD(e.due)}</span></span><span class="chip plain">Sends ${send===today?'today':fmtD(send)}</span></div>`}).join(''):'<p class="muted">No payment reminders in the next 30 days.</p>'}</div>
+ <div class="card sec outbox"><h3 style="margin-bottom:4px">Sent (simulated)</h3>${out.length?out.slice(0,25).map(m=>`<div class="it"><span class="chip ${m.kind==='overdue'?'bad':m.kind==='payment'?'':m.kind==='rsvp'?'rose':'gold'}">${esc(m.channel)}</span><span><b>${esc(m.subject)}</b><br><span class="small muted">To ${esc(m.to)} · ${esc(m.body)}</span></span><span class="small muted nowrap">${fmtD(m.at.slice(0,10))}</span></div>`).join(''):'<p class="muted" style="padding:14px 0">Nothing sent yet.</p>'}</div></div>
+ <div class="card"><h3 style="margin-bottom:4px">Automations</h3>${AUTOS.map(a=>`<label class="toggle"><input type="checkbox" data-auto="${a[0]}" ${autoOn(a[0])?'checked':''}><span><b>${a[1]}</b><br><span class="small muted">${a[2]}</span></span></label>`).join('')}</div></div></div></main>`}
+function setup(){const I=(n,st,tx,env)=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${n}</h3><span class="chip ${st==='Demo'?'gold':'plain'}">${st==='Demo'?'Demo mode':'Planned'}</span></div><p class="small" style="margin:8px 0">${tx}</p>${env?`<p class="small muted">Needs: ${env.map(e=>`<code>${e}</code>`).join(' ')}</p>`:''}</div>`;
+ return appNav('setup')+`<main class="band"><div class="wrap"><h1 style="font-size:clamp(34px,4.5vw,46px)">Setup & integrations</h1><p class="muted" style="margin:6px 0 22px;max-width:46em">This prototype runs entirely in your browser with simulated services. Each card lists what the production build (Next.js, TypeScript, Tailwind, Supabase) needs before launch.</p>
+ <div class="integ">${I('Supabase','Demo','Auth (email + password), Postgres with row-level security so each couple only reads their own projects, and Storage buckets for photos and fabric images.',['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY'])}
+ ${I('Paystack','Demo','Checkout via Paystack Inline. A webhook at /api/paystack/webhook checks the x-paystack-signature HMAC, then re-verifies the reference with the Transactions API before marking an order paid.',['PAYSTACK_PUBLIC_KEY','PAYSTACK_SECRET_KEY'])}
+ ${I('Email','Demo','Transactional email through a provider such as Resend or Postmark. A daily scheduled job sends payment reminders and overdue alerts.',['EMAIL_API_KEY','EMAIL_FROM'])}
+ ${I('WhatsApp Business','Planned','Notifications are queued with a channel field; adding the WhatsApp Cloud API means adding one sender, not reworking the app.',null)}
+ ${I('Companion app exports','Planned','Excel and PDF exports are served only to the companion app through /api/exports/[type]/[id], which accepts companion-app tokens alone. The app is not built yet; the web app shows all records but never generates files.',null)}
+ ${I('Custom links','Demo','Website and order links use thevow.ng as a placeholder domain until a real one is chosen.',['NEXT_PUBLIC_SITE_URL'])}</div>
+ <div class="card sec"><h3 style="margin-bottom:8px">Data model</h3><div class="scroll"><table><thead><tr><th>Table</th><th>Belongs to</th><th>Holds</th></tr></thead><tbody>
+ ${[['profiles','auth.users','full name, phone'],['projects','profiles','type (budget, website, aso), name, created'],['budget_expenses','projects','vendor, category, agreed cost, deadline'],['budget_payments','budget_expenses','amount, date, note'],['websites','projects','template, couple, date, venue, dress code, slug, published'],['website_events / rsvps','websites','schedule rows; guest replies'],['aso_packages','projects','name, price, quantity'],['aso_orders','aso_packages','guest, phone, address, qty, status, Paystack reference'],['notifications','profiles','channel, kind, recipient, sent at']].map(r=>`<tr><td><code>${r[0]}</code></td><td class="small">${r[1]}</td><td class="small">${r[2]}</td></tr>`).join('')}</tbody></table></div>
+ <p class="small muted" style="margin-top:10px">Every table carries the owner's user id and a row-level security policy, so guests can only insert RSVPs and orders through public slugs.</p></div>
+ <div class="card sec"><h3>Reset prototype</h3><p class="small muted" style="margin:6px 0 12px">Clears every account and project saved in this browser.</p><button class="btn danger sm" data-act="reset">Reset all data</button></div></div></main>`}
+
+/* ---------- modal ---------- */
+function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><div class="mdl" role="dialog" aria-modal="true">${html}</div></div>`;const f=$('#modal input,#modal select,#modal button.btn');f&&f.focus()}
+const close=()=>$('#modal').innerHTML='';
+let tt;function toast(t){clearTimeout(tt);let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;tt=setTimeout(()=>el.remove(),3200)}
+function newModal(t){const f={budget:`<div class="field"><label for="m-n">Project name</label><input id="m-n" name="name" value="Our wedding budget" required></div><div class="row2"><div class="field"><label for="m-t">Overall budget (₦)</label><input id="m-t" name="total" type="number" min="0" step="1000" placeholder="10000000" required></div><div class="field"><label for="m-d">Wedding date (optional)</label><input id="m-d" name="date" type="date"></div></div><p class="small muted">We'll add common Nigerian wedding categories; you can change them.</p>`,
+ website:`<div class="row2"><div class="field"><label for="m-a">Partner one</label><input id="m-a" name="a" required></div><div class="field"><label for="m-b">Partner two</label><input id="m-b" name="b" required></div></div><div class="field"><label for="m-d">Wedding date (optional)</label><input id="m-d" name="date" type="date"></div><div class="field"><label>Template</label><div class="pickpkg">${[['garden','Garden · sage'],['champagne','Champagne · gold'],['blush','Blush · rose']].map((x,i)=>`<label><input type="radio" name="template" value="${x[0]}" ${i?'':'checked'}><span>${x[1]}</span><span></span></label>`).join('')}</div></div>`,
+ aso:`<div class="field"><label for="m-n">Campaign name</label><input id="m-n" name="name" placeholder="Bride's family aso ebi" required></div><div class="field"><label for="m-ti">Title guests will see</label><input id="m-ti" name="title" placeholder="Amaka & Dayo · Family aso ebi"></div><div class="field"><label for="m-d">Orders close on</label><input id="m-d" name="deadline" type="date" value="${day(30)}"></div><p class="small muted">Next you'll add fabric photos and package prices.</p>`}[t];
+ modal(`<form data-form="newproj" data-t="${t}"><h3>New ${MOD[t].name.toLowerCase()}</h3><p class="muted small" style="margin-bottom:16px">Only what this tool needs. Everything can be changed later.</p>${f}<div class="foot"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Create</button></div></form>`)}
+function expModal(p,e){const d=p.data;modal(`<form data-form="expense" data-p="${p.id}" data-e="${e?e.id:''}"><h3>${e?'Edit expense':'Add expense'}</h3>
+ <div class="field"><label for="x-v">Vendor</label><input id="x-v" name="vendor" value="${esc(e?.vendor)}" placeholder="e.g. Ìbílẹ̀ Kitchens" required></div>
+ <div class="row2"><div class="field"><label for="x-c">Category</label><select id="x-c" name="cat">${d.categories.map(c=>`<option ${e?.cat===c?'selected':''}>${esc(c)}</option>`).join('')}<option value="__new">+ New category…</option></select></div><div class="field"><label for="x-nc">New category name</label><input id="x-nc" name="newcat" placeholder="Only if adding one"></div></div>
+ <div class="row2"><div class="field"><label for="x-a">Agreed amount (₦)</label><input id="x-a" name="cost" type="number" min="0" step="1000" value="${esc(e?.cost)}" required></div>${e?'':`<div class="field"><label for="x-p">Paid now (₦)</label><input id="x-p" name="paid" type="number" min="0" step="1000" placeholder="0"></div>`}</div>
+ <div class="row2"><div class="field"><label for="x-d">Payment deadline</label><input id="x-d" name="due" type="date" value="${esc(e?.due)}"></div><div class="field"><label for="x-n">Note</label><input id="x-n" name="note" value="${esc(e?.note)}"></div></div>
+ <div class="foot"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`)}
+function payModal(p,e){const b=+e.cost-paidOf(e);modal(`<form data-form="payment" data-p="${p.id}" data-e="${e.id}"><h3>Record a payment</h3><p class="muted small" style="margin-bottom:14px">${esc(e.vendor)} · balance ${N(b)}</p>
+ <div class="field"><label for="y-a">Amount paid (₦)</label><input id="y-a" name="amt" type="number" min="1" max="${b}" step="1" value="${b}" required></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button type="button" class="btn ghost sm" data-act="setamt" data-v="${b}">Full balance</button><button type="button" class="btn ghost sm" data-act="setamt" data-v="${Math.round(b/2)}">Half</button></div>
+ <div class="row2"><div class="field"><label for="y-d">Date</label><input id="y-d" name="date" type="date" value="${today}"></div><div class="field"><label for="y-n">Note</label><input id="y-n" name="note" placeholder="Bank transfer"></div></div>
+ ${e.payments.length?`<p class="small muted">Previous: ${e.payments.map(x=>`${N(x.amt)} on ${fmtD(x.date)}`).join(', ')}</p>`:''}
+ <div class="foot"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save payment</button></div></form>`)}
+function exportModal(what){modal(`<h3>Exports live in the companion app</h3><p style="margin:10px 0">You can view and manage your ${esc(what)} here at any time. Downloading it as an Excel sheet or PDF report will be available in the thevow companion app.</p>
+ <div class="note">The companion app is still being built and isn't available to download yet. Nothing on the web is locked while you wait.</div>
+ <p class="small muted" style="margin-top:12px">Formats planned: Excel (.xlsx), PDF report, printable guest register.</p><div class="foot"><button class="btn" data-act="close">Got it</button></div>`)}
+function confirmModal(msg,act,attrs){modal(`<h3>Are you sure?</h3><p style="margin:10px 0 0">${msg}</p><div class="foot"><button class="btn ghost" data-act="close">Keep it</button><button class="btn danger" data-act="${act}" ${attrs}>Delete</button></div>`)}
+
+/* ---------- checkout ---------- */
+function checkout(p,o){const k=p.data.packages.find(x=>x.id===o.pkg);
+ modal(`<div class="co-head"><b>Checkout</b><span class="chip gold">Paystack test mode · simulated</span></div>
+ <p class="muted small">${esc(p.data.title)}</p><p class="serif" style="font-size:34px;margin:4px 0 14px">${N(o.amount)}</p><p class="small" style="margin-bottom:14px">${o.qty} × ${esc(k.name)} for ${esc(o.name)}</p>
+ <form data-form="checkout" data-p="${p.id}" data-o="${o.id}"><div class="field"><label for="c-n">Card number</label><input id="c-n" value="4084 0840 8408 4081" inputmode="numeric"></div>
+ <div class="row2"><div class="field"><label for="c-x">Expiry</label><input id="c-x" value="12/30"></div><div class="field"><label for="c-c">CVV</label><input id="c-c" value="408" inputmode="numeric"></div></div>
+ <p class="small muted">Prefilled with Paystack's public test card. No real money moves.</p><div class="foot"><button type="button" class="btn ghost" data-act="cancelpay" data-p="${p.id}" data-o="${o.id}">Cancel</button><button class="btn">Pay ${N(o.amount)}</button></div></form>`)}
+function runCheckout(p,o){const m=$('.mdl');const step=(t,s)=>{m.innerHTML=`<div class="co-head"><b>Checkout</b><span class="chip gold">simulated</span></div><div class="spin"></div><p style="text-align:center"><b>${t}</b></p><p class="small muted" style="text-align:center">${s}</p>`};
+ step('Processing payment…','Paystack is charging the card.');
+ setTimeout(()=>{step('Verifying transaction…','Webhook received: charge.success. Checking signature and re-verifying the reference with Paystack.');
+  setTimeout(()=>{o.status='paid';o.ref='VOW-'+id().toUpperCase();o.verifiedAt=new Date().toISOString();
+   if(autoOn2(p.uid,'guestConfirm'))mailFor(p.uid,o.email,`Payment confirmed: ${N(o.amount)} for ${p.data.title}`,`Reference ${o.ref}. Delivery to ${o.address}, ${o.state}.`,'payment');
+   if(autoOn2(p.uid,'newOrder'))mailFor(p.uid,ownerEmail(p),`Paid: ${o.name} (${o.qty} × ${(p.data.packages.find(x=>x.id===o.pkg)||{}).name})`,`${N(o.amount)} received, ref ${o.ref}. Register updated.`,'payment');
+   save();m.innerHTML=`<div style="text-align:center"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--sage-s)"/><path d="M20 33l8 8 16-18" fill="none" stroke="var(--sage)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3 style="margin-top:10px">Payment confirmed</h3><p class="muted" style="margin:6px 0 14px">Thank you, ${esc(o.name.split(' ')[0])}. A receipt has been queued for ${esc(o.email)}.</p></div>
+   <div class="card" style="background:var(--ivory)"><div class="pkg"><span>Amount</span><b>${N(o.amount)}</b></div><div class="pkg"><span>Reference</span><b>${esc(o.ref)}</b></div><div class="pkg" style="border:0"><span>Deliver to</span><span style="text-align:right">${esc(o.address)}, ${esc(o.state)}</span></div></div>
+   <div class="foot"><button class="btn" data-act="close" data-rr="1">Done</button></div>`},1400)},1200)}
+const ownerEmail=p=>(db.users.find(u=>u.id===p.uid)||{}).email||'';
+const autoOn2=(uid,k)=>(db.auto[uid]||{})[k]!==false;
+
+/* ---------- render ---------- */
+function render(){const h=location.hash.slice(1);let html;
+ if(h.startsWith('site-'))html=sitePublic(proj(h.slice(5)));
+ else if(h.startsWith('order-'))html=orderPublic(proj(h.slice(6)));
+ else if(h==='signup'||h==='login')html=me()?dashboard():auth(h);
+ else if(h==='app'||h==='notifications'||h==='setup'||h.startsWith('p-')){
+  if(!me()){html=auth('login')}
+  else if(h==='app')html=dashboard();else if(h==='notifications')html=notifications();else if(h==='setup')html=setup();
+  else{const p=proj(h.slice(2));if(!p||p.uid!==db.session)html=dashboard();else html=p.type==='budget'?budgetView(p):p.type==='website'?websiteView(p):asoView(p)}}
+ else html=landing();
+ $('#app').innerHTML=html;
+ if(h==='features'||h==='how'){const t=document.getElementById(h);t&&t.scrollIntoView()}
+}
+function rerender(){const y=scrollY;render();scrollTo(0,y)}
+function go(h){if(location.hash.slice(1)===h)rerender();else location.hash=h}
+let lastBase='';
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='features'||h==='how'){if(!$('#features'))render();document.getElementById(h)?.scrollIntoView();return}render();scrollTo(0,0)});
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,P=t.dataset.p?proj(t.dataset.p):null;
+ if(a==='ovclose'&&ev.target!==t)return;
+ if(t.tagName==='A'&&a!=='demo')return;
+ ev.preventDefault();
+ const curP=()=>proj(location.hash.slice(3));
+ switch(a){
+ case'demo':seedDemo();save();go('app');break;
+ case'logout':db.session=null;save();go('');break;
+ case'close':case'ovclose':close();if(t.dataset.rr)rerender();break;
+ case'new':newModal(t.dataset.t);break;
+ case'rename':modal(`<form data-form="rename" data-p="${P.id}"><h3>Rename project</h3><div class="field" style="margin-top:12px"><label for="rn">Name</label><input id="rn" name="name" value="${esc(P.name)}" required></div><div class="foot"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);break;
+ case'del':confirmModal(`"${esc(P.name)}" and everything in it will be removed. This can't be undone.`,'delok',`data-p="${P.id}"`);break;
+ case'delok':db.projects=db.projects.filter(x=>x.id!==P.id);save();close();toast('Project deleted');go('app');break;
+ case'addexp':expModal(P);break;
+ case'editexp':expModal(P,P.data.expenses.find(e=>e.id===t.dataset.e));break;
+ case'delexp':confirmModal('This expense and its payment history will be removed.','delexpok',`data-p="${P.id}" data-e="${t.dataset.e}"`);break;
+ case'delexpok':P.data.expenses=P.data.expenses.filter(e=>e.id!==t.dataset.e);save();close();rerender();break;
+ case'pay':payModal(P,P.data.expenses.find(e=>e.id===t.dataset.e));break;
+ case'setamt':$('#y-a').value=t.dataset.v;break;
+ case'bset':modal(`<form data-form="bset" data-p="${P.id}"><h3>Budget settings</h3><div class="row2" style="margin-top:12px"><div class="field"><label for="bs-t">Overall budget (₦)</label><input id="bs-t" name="total" type="number" min="0" step="1000" value="${P.data.total}"></div><div class="field"><label for="bs-d">Wedding date</label><input id="bs-d" name="date" type="date" value="${esc(P.data.date)}"></div></div><div class="field"><label for="bs-c">Categories, one per line</label><textarea id="bs-c" name="cats" style="min-height:180px">${esc(P.data.categories.join('\n'))}</textarea></div><div class="foot"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);break;
+ case'export':exportModal(t.dataset.what);break;
+ case'tab':ui.tab=t.dataset.k;rerender();break;
+ case'tpl':{const p=curP();p.data.template=t.dataset.k;save();rerender();break}
+ case'addsch':{const p=curP();p.data.schedule.push({time:'',title:'',place:''});save();rerender();break}
+ case'rmsch':{const p=curP();p.data.schedule.splice(+t.dataset.i,1);save();rerender();break}
+ case'rmphoto':{const p=curP();p.data.photos.splice(+t.dataset.i,1);save();rerender();break}
+ case'addcolor':{const p=curP();p.data.colors=p.data.colors||[];p.data.colors.push('#c9a96a');save();rerender();break}
+ case'rmcolor':{const p=curP();p.data.colors.pop();save();rerender();break}
+ case'publish':{const d=P.data;if(!d.a||!d.b){toast('Add both names before publishing');ui.tab='details';rerender();break}
+  if(!d.published){d.published=true;save();rerender()}
+  modal(`<h3>Your website is live</h3><p class="muted" style="margin:8px 0 14px">Share this link with guests on WhatsApp, Instagram or your printed invitations.</p><div class="sharebox"><code>https://thevow.ng/w/${esc(d.slug)}</code><button class="btn sm" data-act="copy" data-txt="https://thevow.ng/w/${esc(d.slug)}">Copy</button></div><p class="small muted" style="margin-top:10px">thevow.ng is a placeholder domain in this prototype. Use "View as guest" to see exactly what guests will see.</p><div class="foot"><button class="btn ghost" data-act="close">Close</button><a class="btn" href="#site-${P.id}" data-act="close">View as guest</a></div>`);break}
+ case'unpub':P.data.published=false;save();toast('Website unpublished. The link now shows a "not published" page.');rerender();break;
+ case'copy':try{navigator.clipboard.writeText(t.dataset.txt).then(()=>toast('Link copied'),()=>toast('Copy not available here. Select the link to copy it.'))}catch(e){toast('Copy not available here. Select the link to copy it.')}break;
+ case'share':modal(`<h3>Share your order link</h3><p class="muted" style="margin:8px 0 14px">Post this in the family WhatsApp group. Guests pick a package, add their delivery address and pay.</p><div class="sharebox"><code>https://thevow.ng/a/${esc(P.data.slug)}</code><button class="btn sm" data-act="copy" data-txt="https://thevow.ng/a/${esc(P.data.slug)}">Copy</button></div><p class="small" style="margin-top:14px;background:var(--ivory);padding:12px;border-radius:10px">Suggested message: "Hello family! Aso ebi for ${esc(P.data.title)} is ready. Choose your fabric and pay here: thevow.ng/a/${esc(P.data.slug)}. Orders close ${fmtD(P.data.deadline)}."</p><div class="foot"><a class="btn" href="#order-${P.id}" data-act="close">Open guest page</a></div>`);break;
+ case'rmfab':{const p=curP();p.data.fabrics.splice(+t.dataset.i,1);save();rerender();break}
+ case'pkg':{const k=t.dataset.k?P.data.packages.find(x=>x.id===t.dataset.k):null;modal(`<form data-form="pkg" data-p="${P.id}" data-k="${k?k.id:''}"><h3>${k?'Edit':'Add'} package</h3><div class="field" style="margin-top:12px"><label for="k-n">Package name</label><input id="k-n" name="name" value="${esc(k?.name)}" placeholder="Lace + gele" required></div><div class="row2"><div class="field"><label for="k-p">Price per piece (₦)</label><input id="k-p" name="price" type="number" min="0" step="500" value="${esc(k?.price)}" required></div><div class="field"><label for="k-q">Pieces available</label><input id="k-q" name="qty" type="number" min="1" value="${esc(k?.qty)}" required></div></div><div class="foot">${k?`<button type="button" class="btn danger" data-act="rmpkg" data-p="${P.id}" data-k="${k.id}">Remove</button>`:''}<button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);break}
+ case'rmpkg':if(P.data.orders.some(o=>o.pkg===t.dataset.k)){toast('Guests have ordered this package, so it can\'t be removed.');break}P.data.packages=P.data.packages.filter(x=>x.id!==t.dataset.k);save();close();rerender();break;
+ case'filter':ui.filter=t.dataset.k;rerender();break;
+ case'remind1':{const o=P.data.orders.find(x=>x.id===t.dataset.o);mail(o.email,`Reminder: complete your aso ebi payment (${N(o.amount)})`,`Sent to ${o.name}. Pay link: thevow.ng/a/${P.data.slug}`,'reminder');save();toast(`Reminder queued for ${o.name} (simulated)`);rerender();break}
+ case'remindall':{const pend=P.data.orders.filter(o=>o.status!=='paid');pend.forEach(o=>mail(o.email,`Reminder: complete your aso ebi payment (${N(o.amount)})`,`Sent to ${o.name}`,'reminder'));save();toast(`${pend.length} reminders queued (simulated)`);rerender();break}
+ case'offline':{const o=P.data.orders.find(x=>x.id===t.dataset.o);o.status='paid';o.ref='TRANSFER';save();toast(`${o.name} marked as paid by bank transfer`);rerender();break}
+ case'cancelpay':close();toast('Payment cancelled. Your order is reserved; you can pay later from the link in your email.');break;
+ case'reset':confirmModal('All accounts and projects saved in this browser will be removed.','resetok','');break;
+ case'resetok':db={users:[],session:null,projects:[],outbox:[],auto:{}};save();close();go('');break;
+ }});
+document.addEventListener('submit',ev=>{const f=ev.target;if(!f.dataset.form)return;ev.preventDefault();const v=Object.fromEntries(new FormData(f)),P=f.dataset.p?proj(f.dataset.p):null;
+ const sub=ev.submitter;
+ switch(f.dataset.form){
+ case'signup':{const err=$('#ferr');const ph=(v.phone||'').replace(/[\s-]/g,'');
+  if(!v.name.trim()||!/^\S+@\S+\.\S+$/.test(v.email))return err.textContent='Please enter your full name and a valid email address.';
+  if(!/^(\+?234|0)[789][01]\d{8}$/.test(ph))return err.textContent='Please enter a Nigerian phone number, e.g. 0803 555 0123.';
+  if(v.pw.length<8)return err.textContent='Your password needs at least 8 characters.';
+  if(db.users.some(u=>u.email.toLowerCase()===v.email.toLowerCase()))return err.textContent='An account with this email already exists. Try logging in.';
+  const u={id:'u'+id(),name:v.name.trim(),email:v.email.trim(),phone:v.phone.trim(),pw:hash(v.pw)};db.users.push(u);db.session=u.id;save();go('app');break}
+ case'login':{const u=db.users.find(x=>x.email.toLowerCase()===v.email.trim().toLowerCase()&&x.pw===hash(v.pw));if(!u)return $('#ferr').textContent='That email and password don\'t match. The demo account is demo@thevow.ng / demo1234.';db.session=u.id;save();go('app');break}
+ case'newproj':{const t=f.dataset.t,pid='p'+id();let name,data;
+  if(t==='budget'){name=v.name.trim()||'Wedding budget';data={total:+v.total||0,date:v.date,categories:['Venue','Catering','Photo & video','Decor','Attire','Music & MC','Cake & small chops','Logistics'],expenses:[]}}
+  if(t==='website'){name=`${v.a.trim()} & ${v.b.trim()} website`;data={template:v.template||'garden',a:v.a.trim(),b:v.b.trim(),date:v.date,venue:'',city:'',story:'',schedule:[],dress:'',colors:['#4a6a4c','#c9a96a'],photos:[],rsvpOn:true,published:false,slug:slugify(v.a+' and '+v.b)+'-'+id().slice(0,3),hashtag:'',rsvps:[]};ui.tab='details'}
+  if(t==='aso'){name=v.name.trim();data={title:v.title.trim()||name,deadline:v.deadline,note:'',fabrics:[],packages:[],slug:slugify(v.title||name)+'-'+id().slice(0,3),orders:[]}}
+  db.projects.unshift({id:pid,uid:db.session,type:t,name,created:today,data});save();close();go('p-'+pid);break}
+ case'rename':P.name=v.name.trim()||P.name;save();close();rerender();break;
+ case'expense':{let cat=v.cat;if(cat==='__new'||v.newcat.trim()){cat=v.newcat.trim()||'Other';if(!P.data.categories.includes(cat))P.data.categories.push(cat)}
+  if(f.dataset.e){const e=P.data.expenses.find(x=>x.id===f.dataset.e);Object.assign(e,{vendor:v.vendor.trim(),cat,cost:+v.cost||0,due:v.due,note:v.note})}
+  else P.data.expenses.push({id:id(),vendor:v.vendor.trim(),cat,cost:+v.cost||0,due:v.due,note:v.note,payments:+v.paid>0?[{amt:+v.paid,date:today,note:'Deposit'}]:[]});
+  save();close();toast('Expense saved');rerender();break}
+ case'payment':{const e=P.data.expenses.find(x=>x.id===f.dataset.e);e.payments.push({amt:+v.amt,date:v.date,note:v.note});save();close();toast(+e.cost-paidOf(e)<=0?`${e.vendor} is fully paid`:`Payment recorded. ${N(+e.cost-paidOf(e))} left to pay`);rerender();break}
+ case'bset':P.data.total=+v.total||0;P.data.date=v.date;P.data.categories=v.cats.split('\n').map(s=>s.trim()).filter(Boolean);P.data.expenses.forEach(e=>{if(!P.data.categories.includes(e.cat))P.data.categories.push(e.cat)});save();close();rerender();break;
+ case'pkg':{if(f.dataset.k)Object.assign(P.data.packages.find(x=>x.id===f.dataset.k),{name:v.name.trim(),price:+v.price,qty:+v.qty});else P.data.packages.push({id:'k'+id(),name:v.name.trim(),price:+v.price,qty:+v.qty});save();close();rerender();break}
+ case'rsvp':{const r={name:v.name.trim(),email:v.email.trim(),att:v.att,count:+v.count,msg:v.msg.trim(),at:today};P.data.rsvps.unshift(r);
+  if(autoOn2(P.uid,'rsvp'))mailFor(P.uid,ownerEmail(P),`RSVP: ${r.name} ${r.att==='yes'?`is coming (${r.count})`:'can\'t attend'}`,r.msg?`Message: ${r.msg}`:'No message.','rsvp');save();
+  f.outerHTML=`<p style="text-align:center"><b>Thank you, ${esc(r.name.split(' ')[0])}!</b><br>${r.att==='yes'?'We can\'t wait to celebrate with you.':'We\'ll miss you, and thank you for letting us know.'}</p>`;break}
+ case'order':{const k=P.data.packages.find(x=>x.id===v.pkg),err=$('#oerr');if(!k)return err.textContent='Please choose a package.';
+  if(!v.name.trim()||!v.phone.trim()||!/^\S+@\S+\.\S+$/.test(v.email)||!v.address.trim())return err.textContent='Please fill in your name, phone, email and delivery address.';
+  const left=k.qty-reserved(P.data,k);if(+v.qty>left)return err.textContent=`Only ${left} left in this package.`;
+  const o={id:id(),name:v.name.trim(),phone:v.phone.trim(),email:v.email.trim(),address:v.address.trim(),state:v.state,pkg:k.id,qty:+v.qty,amount:+v.qty*k.price,status:'pending',ref:'',at:today};
+  P.data.orders.unshift(o);if(autoOn2(P.uid,'newOrder'))mailFor(P.uid,ownerEmail(P),`New Aso Ebi order: ${o.name} (${o.qty} × ${k.name})`,sub&&sub.value==='later'?'Reserved, awaiting payment.':'Checkout started.','order');save();f.reset();
+  if(sub&&sub.value==='later'){modal(`<h3>Order reserved</h3><p style="margin:10px 0">Thank you, ${esc(o.name.split(' ')[0])}. ${o.qty} × ${esc(k.name)} is held for you. Pay ${N(o.amount)} before ${fmtD(P.data.deadline)} using the link we'll email to ${esc(o.email)}.</p><div class="foot"><button class="btn" data-act="close" data-rr="1">Done</button></div>`)}
+  else checkout(P,o);break}
+ case'checkout':{const o=P.data.orders.find(x=>x.id===f.dataset.o);runCheckout(P,o);break}
+ }});
+document.addEventListener('input',ev=>{const t=ev.target,p=proj(location.hash.slice(3));if(!p||p.type!=='website')return;const d=p.data;
+ if(t.dataset.bind){d[t.dataset.bind]=t.type==='checkbox'?t.checked:t.value}
+ else if(t.dataset.sch!==undefined){d.schedule[+t.dataset.sch][t.dataset.f]=t.value}
+ else if(t.dataset.color!==undefined){d.colors[+t.dataset.color]=t.value}else return;
+ save();const pv=$('#pv');if(pv)pv.innerHTML=siteHTML(d,{})});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.dataset.auto){(db.auto[db.session]=db.auto[db.session]||{})[t.dataset.auto]=t.checked;save();toast(t.checked?'Automation on':'Automation off');return}
+ if(t.dataset.bind==='rsvpOn'){const p=proj(location.hash.slice(3));p.data.rsvpOn=t.checked;save();$('#pv').innerHTML=siteHTML(p.data,{});return}
+ if(t.dataset.up&&t.files[0]){const p=proj(location.hash.slice(3)),file=t.files[0];const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.8);
+  if(t.dataset.up==='photo')p.data.photos.push(url);else p.data.fabrics.push({name:file.name.replace(/\.[^.]+$/,'').slice(0,30)||'Fabric',img:url});save();rerender();toast('Image added')};img.onerror=()=>toast('That file could not be read as an image.');img.src=r.result};r.readAsDataURL(file)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML)close()});
+render();
+}
+</script>
