@@ -1,4 +1,6 @@
 <title>thevow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a6a4c">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -220,6 +222,53 @@ code{font-size:13px;background:var(--ivory);padding:1px 5px;border-radius:5px;ov
  .prow .acts{grid-column:1/-1;justify-content:flex-start}
  .outbox .it{grid-template-columns:minmax(0,1fr)}
 }
+
+/* phone: app-like */
+.tabbar,.mtoggle{display:none}
+@media(max-width:600px){
+ body.inapp{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .inapp .nav .links{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font:600 12px "DM Sans",sans-serif;color:var(--muted);text-decoration:none;background:none;border:0;border-radius:12px;cursor:pointer}
+ .tabbar .on{color:var(--sage-d);background:var(--sage-s)}
+ .proto{font-size:12px;padding:5px 12px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat{padding:12px}.stat span{font-size:13px}.stat b{font-size:22px}
+ .stats .stat:nth-child(odd):last-child{grid-column:1/-1}
+ .phead{margin-bottom:16px}
+ .phead .acts{width:100%}.phead .acts .btn{flex:1 1 auto}
+ .card{padding:16px;border-radius:14px}
+ .hero .ctas .btn{flex:1 1 100%}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:8px}
+ .tabs button{white-space:nowrap;flex:none}
+ .tblcard{padding:0;border:0;background:none}
+ .stack tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;gap:2px}
+ .stack td:first-child{display:block;text-align:left;font-size:16px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+ .stack td:first-child::before,.stack td:last-child::before{display:none}
+ .stack td:last-child{justify-content:flex-start;gap:4px;flex-wrap:wrap;padding-top:6px}
+ .stack td:last-child:empty{display:none}
+ .stack td:last-child .link{min-height:40px;padding:6px 10px;border-radius:8px;background:var(--ivory)}
+ .ov{place-items:end stretch;padding:0}
+ .mdl{max-width:none;border-radius:20px 20px 0 0;max-height:92svh;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+ .mdl .foot{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));background:var(--surface);padding:12px 0;margin-bottom:-6px;border-top:1px solid var(--line)}
+ .mdl .foot .btn{flex:1}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .mtoggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+ .mtoggle button{min-height:40px;border:0;border-radius:9px;background:none;font:600 15px "DM Sans",sans-serif;color:var(--muted);cursor:pointer}
+ .mtoggle button.on{background:var(--surface);color:var(--sage-d);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+ .builder.v-edit .pv{display:none}
+ .builder.v-preview>:first-child{display:none}
+ .builder .pv>p{display:none}
+ .builder .phone{border:1px solid var(--line);border-radius:16px;height:auto;box-shadow:none}
+ .builder .phone .scr{height:auto;overflow:visible}
+ .remind .it{grid-template-columns:minmax(0,1fr)}
+ .remind .it>span:last-child{text-align:left!important;display:flex;justify-content:space-between;align-items:center;gap:8px}
+ .catrow{grid-template-columns:minmax(0,7em) minmax(0,1fr) max-content;gap:8px;font-size:14px}
+ .sharebox .btn{width:100%}
+ .pickpkg label{padding:12px}
+ .fabrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ws-cd{gap:12px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -356,9 +405,10 @@ const proto='<div class="proto">Prototype for review · data stays in this brows
 function pubNav(){const u=me();return `${proto}<nav class="nav"><div class="in band" style="padding-block:12px"><a class="logo" href="#">${logoMark()}<span>thevow<small>wedding planner</small></span></a>
  <div class="links"><a class="hide-s" href="#features">Features</a><a class="hide-s" href="#how">How it works</a>${u?'<a class="btn sm" href="#app">My dashboard</a>':'<a href="#login">Log in</a><a class="btn sm" href="#signup">Get started</a>'}</div></div></nav>`}
 function logoMark(){return `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 32V16a12 12 0 0 1 24 0v16" fill="none" stroke="var(--sage)" stroke-width="2.4"/><ellipse cx="9" cy="9" rx="3" ry="6" fill="var(--sage-m)" transform="rotate(-40 9 9)"/><ellipse cx="25" cy="9" rx="3" ry="6" fill="var(--sage-m)" transform="rotate(40 25 9)"/><circle cx="17" cy="4" r="3" fill="var(--gold)"/><circle cx="17" cy="22" r="4" fill="var(--rose)"/></svg>`}
-function appNav(active){const u=me();const L=(h,t)=>`<a href="#${h}" class="${active===h?'on':''}">${t}</a>`;
+function appNav(active){const u=me();const L=(h,t)=>`<a href="#${h}" class="${active===h?'on':''}">${t}</a>`,B=(h,t,ic)=>`<a href="#${h}" class="${active===h||(h==='app'&&active==='')?'on':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</a>`;
  return `${proto}<nav class="nav"><div class="in band" style="padding-block:12px"><a class="logo" href="#app">${logoMark()}<span>thevow</span></a>
- <div class="links">${L('app','Dashboard')}${L('notifications','Notifications')}${L('setup','Setup')}<span class="muted small hide-s">${esc(u.name.split(' ')[0])}</span><button class="link" data-act="logout">Log out</button></div></div></nav>`}
+ <div class="links">${L('app','Dashboard')}${L('notifications','Notifications')}${L('setup','Setup')}<span class="muted small hide-s">${esc(u.name.split(' ')[0])}</span><button class="link" data-act="logout">Log out</button></div></div></nav>
+ <nav class="tabbar" aria-label="App sections">${B('app','Home','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>')}${B('notifications','Alerts','<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/>')}${B('setup','Setup','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>')}<button data-act="logout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>Log out</button></nav>`}
 function footer(){return `<footer class="band"><div class="wrap"><div><a class="logo" href="#">${logoMark()}<span>thevow</span></a><p style="margin-top:10px;max-width:30em">Budgets, wedding websites and aso ebi in one calm place. Made for Nigerian weddings, from the introduction to the thanksgiving.</p></div>
  <div><h4>Product</h4><a href="#features">Budget tracker</a><a href="#features">Website builder</a><a href="#features">Aso ebi organiser</a></div>
  <div><h4>Account</h4><a href="#signup">Create account</a><a href="#login">Log in</a><a href="#" data-act="demo">Try the demo</a></div>
@@ -491,7 +541,8 @@ function websiteView(p){const d=p.data,t=ui.tab;const tab=(k,l)=>`<button class=
  <button class="btn ghost sm" style="margin-top:12px" data-act="export" data-what="guest list and RSVPs">Export guest list</button>`}
  const checks=siteChecks(d);
  return appNav('')+`<main class="band"><div class="wrap">${head(p,d.published?`Live at ${esc(link)}`:'Draft, not yet published',`<a class="btn ghost sm" href="#site-${p.id}">Preview full site</a>${d.published?`<button class="btn ghost sm" data-act="unpub" data-p="${p.id}">Unpublish</button>`:''}<button class="btn sm" data-act="publish" data-p="${p.id}">${d.published?'Share link':'Publish website'}</button>`)}
- <div class="builder"><div><div class="card"><div class="tabs">${tab('details','Details')}${tab('schedule','Schedule')}${tab('photos','Photos')}${tab('template','Template')}${tab('rsvps',`RSVPs (${d.rsvps.length})`)}</div><div id="ed">${body}</div></div>
+ <div class="mtoggle" role="tablist"><button class="${ui.mview!=='preview'?'on':''}" data-act="mview" data-k="edit">Edit</button><button class="${ui.mview==='preview'?'on':''}" data-act="mview" data-k="preview">Preview</button></div>
+ <div class="builder v-${ui.mview==='preview'?'preview':'edit'}"><div><div class="card"><div class="tabs">${tab('details','Details')}${tab('schedule','Schedule')}${tab('photos','Photos')}${tab('template','Template')}${tab('rsvps',`RSVPs (${d.rsvps.length})`)}</div><div id="ed">${body}</div></div>
  <div class="card sec"><h3 style="margin-bottom:10px">Checklist</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${checks.map(c=>`<span class="${c[1]?'chip':'chip plain'}">${c[1]?'✓ ':''}${c[0]}</span>`).join('')}</div></div></div>
  <div class="pv"><p class="small muted" style="margin-bottom:8px;text-align:center">Live preview · updates as you type</p><div class="phone"><div class="scr" id="pv">${siteHTML(d,{})}</div></div></div></div></div></main>`}
 function sitePublic(p){if(!p||(!p.data.published&&p.uid!==db.session))return pubNav()+`<main class="band empty"><h2>This wedding website isn't published yet</h2><p style="margin-top:8px">Check the link with the couple.</p></main>`;
@@ -604,7 +655,7 @@ function render(){const h=location.hash.slice(1);let html;
   else if(h==='app')html=dashboard();else if(h==='notifications')html=notifications();else if(h==='setup')html=setup();
   else{const p=proj(h.slice(2));if(!p||p.uid!==db.session)html=dashboard();else html=p.type==='budget'?budgetView(p):p.type==='website'?websiteView(p):asoView(p)}}
  else html=landing();
- $('#app').innerHTML=html;
+ $('#app').innerHTML=html;document.body.classList.toggle('inapp',!!$('.tabbar'));
  if(h==='features'||h==='how'){const t=document.getElementById(h);t&&t.scrollIntoView()}
 }
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
@@ -635,6 +686,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');i
  case'bset':modal(`<form data-form="bset" data-p="${P.id}"><h3>Budget settings</h3><div class="row2" style="margin-top:12px"><div class="field"><label for="bs-t">Overall budget (₦)</label><input id="bs-t" name="total" type="number" min="0" step="1000" value="${P.data.total}"></div><div class="field"><label for="bs-d">Wedding date</label><input id="bs-d" name="date" type="date" value="${esc(P.data.date)}"></div></div><div class="field"><label for="bs-c">Categories, one per line</label><textarea id="bs-c" name="cats" style="min-height:180px">${esc(P.data.categories.join('\n'))}</textarea></div><div class="foot"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save</button></div></form>`);break;
  case'export':exportModal(t.dataset.what);break;
  case'tab':ui.tab=t.dataset.k;rerender();break;
+ case'mview':ui.mview=t.dataset.k;rerender();break;
  case'tpl':{const p=curP();p.data.template=t.dataset.k;save();rerender();break}
  case'addsch':{const p=curP();p.data.schedule.push({time:'',title:'',place:''});save();rerender();break}
  case'rmsch':{const p=curP();p.data.schedule.splice(+t.dataset.i,1);save();rerender();break}
