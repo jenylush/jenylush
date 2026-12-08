@@ -223,6 +223,40 @@ code{font-size:13px;background:var(--ivory);padding:1px 5px;border-radius:5px;ov
  .outbox .it{grid-template-columns:minmax(0,1fr)}
 }
 
+/* AI assistant */
+.ag-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;align-items:center;min-height:52px;padding:0 20px 0 16px;border-radius:99px;background:var(--sage);color:var(--on-sage);border:0;font:600 15px "DM Sans",sans-serif;box-shadow:0 10px 24px -12px rgba(30,50,30,.6);cursor:pointer}
+.ag-fab:hover{background:var(--sage-d)}
+.ag-panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:45;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-24px 0 48px -36px rgba(0,0,0,.45);padding-top:env(safe-area-inset-top,0px)}
+.ag-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ag-head h3{font-size:24px;flex:1}
+.ag-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ag-u{align-self:flex-end;background:var(--sage);color:var(--on-sage);padding:10px 14px;border-radius:16px 16px 4px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.ag-a{align-self:flex-start;max-width:94%;display:grid;gap:6px}
+.ag-a .tx{background:var(--ivory);padding:10px 14px;border-radius:16px 16px 16px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ag-a .think{color:var(--muted);font-size:15px;padding:6px 2px}
+.ag-a .think::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--gold);animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.2}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ag-a .think::after{animation:none}}
+.ag-log{display:grid;gap:4px;border-left:2px solid var(--sage-m);padding:2px 0 2px 10px}
+.ag-log a,.ag-log span{font-size:14px;color:var(--sage-d);text-decoration:none}
+.ag-log a:hover{text-decoration:underline}
+.ag-err{font-size:14px;color:var(--bad)}
+.ag-comp{border-top:1px solid var(--line);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:flex-end}
+.ag-comp textarea{min-height:48px;max-height:140px;resize:none}
+.ag-sug{display:grid;gap:8px}
+.ag-sug button,.chips button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px "DM Sans",sans-serif;color:var(--ink);cursor:pointer;line-height:1.35}
+.ag-sug button:hover,.chips button:hover{border-color:var(--sage)}
+.askcard{background:var(--sage-s);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:26px;display:grid;gap:14px}
+.askrow{display:flex;gap:10px;align-items:stretch}
+.askrow textarea{min-height:56px;resize:none;background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:99px;padding:6px 14px;font-size:14px}
+.chatmock{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:600px){
+ .ag-fab{bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:0 16px 0 14px}
+ .ag-panel{width:100vw;border-left:0}
+ .askrow{flex-direction:column}
+}
 /* phone: app-like */
 .tabbar,.mtoggle{display:none}
 @media(max-width:600px){
@@ -282,6 +316,7 @@ code{font-size:13px;background:var(--ivory);padding:1px 5px;border-radius:5px;ov
 
 <div id="app"></div>
 <div id="modal"></div>
+<div id="agent"></div>
 
 <script>
 {
@@ -420,12 +455,20 @@ function landing(){
  const pv=bsum({total:18500000,expenses:[{cost:15550000,payments:[{amt:7650000}]}]});
  return pubNav()+`<header class="hero band"><div class="wrap">
  <div><h1>Plan the wedding. Keep the joy.</h1>
- <p class="lead">One quiet place to track every naira, build a wedding website your guests will love, and run your aso ebi without a single spreadsheet or WhatsApp scramble.</p>
+ <p class="lead">Tell thevow what you need in plain words and it gets done: expenses logged, your wedding website updated, aso ebi set up. Or use the tools yourself. No spreadsheets, no WhatsApp scramble.</p>
  <div class="ctas"><a class="btn" href="#signup">Get started, it's free</a><a class="btn ghost" href="#features">Explore features</a></div>
- <div class="trust"><span><b>3 tools</b>, use one or all</span><span><b>Paystack</b> payments for aso ebi</span><span><b>Email</b> reminders built in</span></div></div>
+ <div class="trust"><span><b>AI planner</b>, just tell it</span><span><b>3 tools</b>, use one or all</span><span><b>Paystack</b> payments for aso ebi</span><span><b>Email</b> reminders built in</span></div></div>
  <div>${heroArt()}</div></div></header>
 
- <section class="band" id="features"><div class="wrap">
+ <section class="band"><div class="wrap mod">
+  <div><p class="tag">Your AI wedding planner</p><h2>Say it once. thevow does the rest.</h2><p class="muted" style="margin:14px 0 20px;max-width:32em">Type a message the way you'd text a planner. It records the payment, adds the event, builds the page or chases the unpaid aso ebi, then tells you exactly what it changed. One tap undoes it.</p>
+  <ul style="margin-top:0"><li>"We paid the caterer another ₦1m today"</li><li>"Add the after-party at 9pm and publish the website"</li><li>"Who still owes for aso ebi? Remind them"</li></ul><a class="btn" href="#signup">Try the AI planner</a></div>
+  <div class="chatmock" aria-label="Example conversation with the AI planner"><div class="ag-u">Add our DJ for ₦900k, we've paid half, balance due 31 January</div>
+  <div class="ag-a"><div class="ag-log"><span>✓ Added expense: DJ · ₦900,000 (₦450,000 paid)</span><span>✓ Payment deadline set for 31 Jan 2027</span></div><div class="tx">Done. Your DJ is under Music &amp; MC with ₦450,000 left to pay. You'll get an email reminder a week before 31 January.</div></div>
+  <div class="ag-u">What's overdue?</div><div class="ag-a"><div class="tx">Just one: the caterer's balance of ₦2,300,000 was due 27 November. Want me to record a payment?</div></div></div>
+ </div></section>
+
+ <section class="band" id="features" style="padding-top:0"><div class="wrap">
  <h2 style="max-width:16em">Three tools that work on their own, and better together</h2>
  <p class="muted" style="margin-top:10px;max-width:40em">Start with whichever part of the planning is keeping you up at night. Nothing forces you into the other two.</p></div></section>
 
@@ -479,6 +522,7 @@ function dashboard(){const u=me(),ps=mine();
  const mc=(t,desc,pic)=>{const n=ps.filter(p=>p.type===t).length;return `<div class="card modcard"><div class="pic">${pic}</div><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${MOD[t].name}</h3>${n?`<span class="chip">${n} project${n>1?'s':''}</span>`:''}</div><p>${desc}</p><button class="btn" data-act="new" data-t="${t}">Create ${t==='aso'?'a campaign':t==='budget'?'a budget':'a website'}</button></div>`};
  return appNav('app')+`<main class="band"><div class="wrap">
  <div class="phead"><div><h1 style="font-size:clamp(34px,4.5vw,48px)">${greet}, ${esc(u.name.split(' ')[0])}</h1><p class="muted" style="margin-top:6px">Choose a tool to start a project, or pick up where you left off.</p></div></div>
+ ${askCard()}
  ${ps.length?`<div class="stats" style="margin-bottom:26px"><div class="stat"><span>Overdue vendor payments</span><b style="${over.length?'color:var(--bad)':''}">${over.length}</b></div><div class="stat"><span>Aso ebi orders awaiting payment</span><b>${pend.length}</b></div><div class="stat"><span>RSVPs received</span><b>${rs}</b></div><div class="stat"><span>Active projects</span><b>${ps.length}</b></div></div>`:''}
  <div class="modules">${mc('budget','Set a budget, add vendors, record payments and see what is left.',`<div style="display:flex;align-items:center;gap:10px">${ring(.62)}</div>`)}
  ${mc('website','Pick a template, add your details and share one link with guests.',`<div style="width:120px;height:120px;border-radius:12px;overflow:hidden;border:4px solid #23272a;margin-top:30px"><div class="wsite" style="transform:scale(.3);transform-origin:top left;width:400px">${siteHTML(sampleSite(),{})}</div></div>`)}
@@ -592,6 +636,7 @@ function setup(){const I=(n,st,tx,env)=>`<div class="card"><div style="display:f
  <div class="integ">${I('Supabase','Demo','Auth (email + password), Postgres with row-level security so each couple only reads their own projects, and Storage buckets for photos and fabric images.',['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_ANON_KEY','SUPABASE_SERVICE_ROLE_KEY'])}
  ${I('Paystack','Demo','Checkout via Paystack Inline. A webhook at /api/paystack/webhook checks the x-paystack-signature HMAC, then re-verifies the reference with the Transactions API before marking an order paid.',['PAYSTACK_PUBLIC_KEY','PAYSTACK_SECRET_KEY'])}
  ${I('Email','Demo','Transactional email through a provider such as Resend or Postmark. A daily scheduled job sends payment reminders and overdue alerts.',['EMAIL_API_KEY','EMAIL_FROM'])}
+ ${I('AI planner (Claude)','Demo','In this prototype the assistant runs on the viewer\'s own Claude account through the artifact runtime. In production a server route /api/agent calls the Claude API with the same tools, checks the signed-in user owns every project it touches, and logs each action for undo.',['ANTHROPIC_API_KEY'])}
  ${I('WhatsApp Business','Planned','Notifications are queued with a channel field; adding the WhatsApp Cloud API means adding one sender, not reworking the app.',null)}
  ${I('Companion app exports','Planned','Excel and PDF exports are served only to the companion app through /api/exports/[type]/[id], which accepts companion-app tokens alone. The app is not built yet; the web app shows all records but never generates files.',null)}
  ${I('Custom links','Demo','Website and order links use thevow.ng as a placeholder domain until a real one is chosen.',['NEXT_PUBLIC_SITE_URL'])}</div>
@@ -645,6 +690,104 @@ function runCheckout(p,o){const m=$('.mdl');const step=(t,s)=>{m.innerHTML=`<div
 const ownerEmail=p=>(db.users.find(u=>u.id===p.uid)||{}).email||'';
 const autoOn2=(uid,k)=>(db.auto[uid]||{})[k]!==false;
 
+
+/* ---------- AI agent ---------- */
+const ag={open:false,turns:[],msgs:[],busy:false,ctl:null,sample:undefined,off:false,cur:null};
+const samplePromise=(window.claude&&window.claude.use)?window.claude.use('sample').then(s=>(ag.sample=s||null)).catch(()=>(ag.sample=null)):Promise.resolve(ag.sample=null);
+const SUGG=['We just paid Petals by Ronke ₦500k for decor','Add our DJ for ₦900k, paid half, balance due 31 January','What do we still owe, and what is overdue?','Add an after-party at 9 pm to our website, then publish it','Set up aso ebi for the groom\'s family: cap ₦15k × 60, agbada fabric ₦75k × 40, orders close 15 February','Remind everyone who hasn\'t paid for aso ebi'];
+function askCard(){return `<form class="askcard" data-form="agentq"><div><h2 style="font-size:clamp(28px,3.4vw,36px)">Tell thevow what to do</h2><p class="muted" style="margin-top:6px">Write it the way you'd text a planner. It makes the change and shows you exactly what it did.</p></div>
+ <div class="askrow"><textarea name="q" rows="2" aria-label="What should thevow do?" placeholder="e.g. We paid the caterer another ₦1m today"></textarea><button class="btn">Do it</button></div>
+ <div class="chips">${SUGG.slice(0,4).map(x=>`<button type="button" data-act="agsug" data-txt="${esc(x)}">${esc(x)}</button>`).join('')}</div></form>`}
+function renderAgent(){const el=$('#agent');const show=!!document.querySelector('#app .tabbar')&&me();
+ if(!show){el.innerHTML='';return}
+ if(!ag.open){el.innerHTML=`<button class="ag-fab" data-act="agopen" aria-label="Open the AI planner"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>Ask thevow</button>`;return}
+ if(el.querySelector('.ag-panel')){renderMsgs();setBusy();return}
+ el.innerHTML=`<aside class="ag-panel" role="dialog" aria-label="AI planner"><div class="ag-head">${logoMark()}<h3>Your AI planner</h3><button class="btn ghost sm" data-act="agclose">Close</button></div>
+ <div class="ag-msgs" id="ag-msgs" aria-live="polite"></div>
+ <form class="ag-comp" data-form="agent"><textarea id="ag-q" name="q" rows="1" aria-label="Message the AI planner" placeholder="Tell me what to do…"></textarea><button class="btn" id="ag-go">Send</button></form></aside>`;
+ renderMsgs();setBusy()}
+function setBusy(){const b=$('#ag-go');if(!b)return;b.textContent=ag.busy?'Stop':'Send';b.type=ag.busy?'button':'submit';if(ag.busy)b.dataset.act='agstop';else delete b.dataset.act;const q=$('#ag-q');if(q)q.disabled=ag.off}
+function renderMsgs(){const box=$('#ag-msgs');if(!box)return;
+ if(!ag.msgs.length){box.innerHTML=`<div class="ag-a"><div class="tx">Hi ${esc(me().name.split(' ')[0])}! I can add expenses and payments, build and publish your wedding website, set up aso ebi and chase unpaid guests. What would you like done?</div></div><div class="ag-sug">${SUGG.map(x=>`<button data-act="agsug" data-txt="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;return}
+ const lastUndo=ag.msgs.map((m,i)=>m.undo?i:-1).filter(i=>i>=0).pop();
+ box.innerHTML=ag.msgs.map((m,i)=>m.role==='user'?`<div class="ag-u">${esc(m.text)}</div>`:`<div class="ag-a">${m.log.length?`<div class="ag-log">${m.log.map(l=>l.href?`<a href="${l.href}">✓ ${esc(l.t)}</a>`:`<span>✓ ${esc(l.t)}</span>`).join('')}</div>`:''}
+ ${m.state==='thinking'&&!m.text?`<div class="think">${m.log.length?'Working on it':'Thinking'}</div>`:''}${m.text?`<div class="tx">${esc(m.text)}</div>`:''}${m.err?`<div class="ag-err">${esc(m.err)}</div>`:''}
+ ${i===lastUndo&&!ag.busy?`<div><button class="btn ghost sm" data-act="agundo" data-i="${i}">Undo these changes</button></div>`:''}${m.undone?'<div class="small muted">Changes undone.</div>':''}</div>`).join('');
+ box.scrollTop=box.scrollHeight}
+const AGERR={not_granted:'The AI planner isn\'t allowed in this view, so it\'s switched off. Everything still works with the normal tools.',sampling_disabled:'Claude isn\'t available on this account. Everything still works with the normal tools.',rate_limited:'Claude is busy or a usage limit was reached. Try again in a little while.',refused:'I can\'t help with that one. Try asking another way.',tools_unavailable:'This Claude app can\'t run the planner\'s actions yet. Try opening thevow in Claude on the web.',empty_completion:'I didn\'t get an answer. Try saying it a bit more simply.',session_expired:'Please sign in to Claude again, then retry.',prompt_too_large:'That was too much at once. Try a shorter request.'};
+function agentRules(){const u=me(),ps=mine().map(p=>{const d=p.data;
+  if(p.type==='budget'){const s=bsum(d);return{id:p.id,type:'budget',name:p.name,total:+d.total||0,wedding_date:d.date||null,committed:s.committed,paid:s.paid,outstanding:s.out,unallocated:s.left,categories:d.categories,vendors:d.expenses.map(e=>({vendor:e.vendor,category:e.cat,agreed:+e.cost,paid:paidOf(e),balance:+e.cost-paidOf(e),due:e.due||null,status:estatus(e)[0]}))}}
+  if(p.type==='website')return{id:p.id,type:'website',name:p.name,partners:[d.a,d.b],wedding_date:d.date||null,venue:d.venue,city:d.city,template:d.template,events:d.schedule,dress_code:d.dress,published:!!d.published,link:'thevow.ng/w/'+d.slug,rsvps:d.rsvps.length,attending:d.rsvps.filter(r=>r.att==='yes').reduce((a,r)=>a+(+r.count||1),0)};
+  return{id:p.id,type:'aso',name:p.name,title:d.title,orders_close:d.deadline,link:'thevow.ng/a/'+d.slug,packages:d.packages.map(k=>({name:k.name,price:k.price,quantity:k.qty,paid_pieces:sold(d,k),reserved_pieces:reserved(d,k)})),paid_orders:d.orders.filter(o=>o.status==='paid').length,unpaid_orders:d.orders.filter(o=>o.status!=='paid').map(o=>({guest:o.name,amount:o.amount}))}});
+ return `You are thevow's AI wedding planner, working inside a Nigerian couple's planning app. Today is ${today} (${longD(today)}). The couple's account holder is ${u.name.split(' ')[0]}.
+You act by calling the tools. Each tool call immediately changes the app and is shown to the couple, so call tools rather than describing what you would do.
+Rules:
+- Money is Nigerian naira. Read "2.6m" as 2600000, "800k" as 800000, "1.5 million" as 1500000. Write amounts like ₦2,600,000.
+- Dates go to tools as YYYY-MM-DD. Resolve "31 January", "next Friday" etc. from today; pick the next future date.
+- Work on the existing project of the right type. Create a new project only if none of that type exists, or the couple asks for a separate one.
+- Match vendors loosely ("the caterer" = the Catering vendor). If an essential detail is missing (e.g. an expense with no amount) or two projects/vendors could match, ask one short question instead of guessing. Never invent payments, guests, vendors or prices.
+- You cannot delete projects, take real payments or send WhatsApp messages. Emails are simulated in this prototype, so say "queued", not "sent".
+- When done, reply in 1-3 short plain sentences (no markdown, no lists) saying what changed. If it was a question, answer from the data below with naira figures.
+Current account data (JSON, may be slightly behind tool results):
+${JSON.stringify({projects:ps})}`}
+const aLog=(t,href)=>{if(ag.cur){ag.cur.log.push({t,href});renderMsgs()}save();rerender()};
+function getP(id,type){const p=proj(String(id||''));if(!p||p.uid!==db.session)throw new Error('No project with id '+id+'. Use an id from the account data.');if(type&&p.type!==type)throw new Error('Project '+id+' is a '+p.type+' project, not '+type+'.');return p}
+const amt=v=>{const n=Number(String(v??'').replace(/[₦,\s]/g,''));if(!isFinite(n)||n<0)throw new Error('Amount must be a non-negative number of naira.');return Math.round(n)};
+const dt=v=>{if(v==null||v==='')return '';const s=String(v).slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))throw new Error('Dates must be YYYY-MM-DD.');return s};
+const findVendor=(p,name)=>{const q=String(name||'').toLowerCase().trim();const ex=p.data.expenses;const m=ex.filter(e=>e.vendor.toLowerCase()===q);const m2=m.length?m:ex.filter(e=>{const v=e.vendor.toLowerCase(),c=e.cat.toLowerCase(),st=q.replace(/^the |^our /,'').slice(0,5);return v.includes(q)||q.includes(v)||c.includes(q)||(st.length>=4&&(c.includes(st)||v.includes(st)))});
+ if(m2.length===1)return m2[0];if(!m2.length)throw new Error('No vendor matches "'+name+'". Vendors: '+ex.map(e=>e.vendor).join(', '));throw new Error('Several vendors match "'+name+'": '+m2.map(e=>e.vendor).join(', ')+'. Ask which one.')};
+const S=(props,req)=>({type:'object',properties:props,required:req||[]});
+const str={type:'string'},num={type:'number'};
+const TOOLS=[
+ {name:'add_expense',description:'Add a vendor/expense to a budget project. Returns the new balance. Use paid_now for any deposit already paid.',inputSchema:S({project_id:str,vendor:str,category:{type:'string',description:'Existing category name, or a new one'},amount:{type:'number',description:'Total agreed cost in naira'},paid_now:num,due_date:{type:'string',description:'YYYY-MM-DD deadline for the balance'},note:str},['project_id','vendor','amount']),
+  execute(i){const p=getP(i.project_id,'budget'),cost=amt(i.amount),paid=i.paid_now?amt(i.paid_now):0;let cat=String(i.category||'Other').trim();const hit=p.data.categories.find(c=>c.toLowerCase()===cat.toLowerCase());if(hit)cat=hit;else p.data.categories.push(cat);
+   const e={id:id(),vendor:String(i.vendor).trim(),cat,cost,due:dt(i.due_date),note:String(i.note||''),payments:paid?[{amt:paid,date:today,note:'Deposit'}]:[]};p.data.expenses.push(e);
+   aLog(`Added expense: ${e.vendor} · ${N(cost)}${paid?` (${N(paid)} paid)`:''}${e.due?`, due ${fmtD(e.due)}`:''}`,'#p-'+p.id);return{ok:true,vendor:e.vendor,category:cat,balance:cost-paid}}},
+ {name:'record_payment',description:'Record a full or partial payment to an existing vendor in a budget project. Omit amount to pay the full balance. Returns the remaining balance.',inputSchema:S({project_id:str,vendor:{type:'string',description:'Vendor name or category, matched loosely'},amount:num,date:{type:'string',description:'YYYY-MM-DD, default today'},note:str},['project_id','vendor']),
+  execute(i){const p=getP(i.project_id,'budget'),e=findVendor(p,i.vendor),bal=+e.cost-paidOf(e);if(bal<=0)throw new Error(e.vendor+' is already fully paid.');const a=i.amount==null?bal:amt(i.amount);if(a<=0)throw new Error('Amount must be above zero.');if(a>bal)throw new Error(`That is more than the ${N(bal)} balance for ${e.vendor}. Ask the couple whether the agreed cost changed.`);
+   e.payments.push({amt:a,date:dt(i.date)||today,note:String(i.note||'Recorded by AI planner')});aLog(`Recorded ${N(a)} paid to ${e.vendor} · ${N(bal-a)} left`,'#p-'+p.id);return{ok:true,vendor:e.vendor,remaining:bal-a}}},
+ {name:'update_expense',description:'Change an existing vendor\'s agreed amount, deadline, category or note in a budget project.',inputSchema:S({project_id:str,vendor:str,amount:num,due_date:str,category:str,note:str},['project_id','vendor']),
+  execute(i){const p=getP(i.project_id,'budget'),e=findVendor(p,i.vendor),ch=[];if(i.amount!=null){e.cost=amt(i.amount);ch.push('agreed '+N(e.cost))}if(i.due_date!=null){e.due=dt(i.due_date);ch.push('due '+fmtD(e.due))}if(i.category){e.cat=String(i.category);if(!p.data.categories.includes(e.cat))p.data.categories.push(e.cat);ch.push(e.cat)}if(i.note!=null){e.note=String(i.note);ch.push('note')}
+   aLog(`Updated ${e.vendor}: ${ch.join(', ')||'no change'}`,'#p-'+p.id);return{ok:true}}},
+ {name:'create_budget',description:'Create a new budget tracker project. Returns its project_id.',inputSchema:S({name:str,total:{type:'number',description:'Overall budget in naira'},wedding_date:str},['total']),
+  execute(i){const pid='p'+id();db.projects.unshift({id:pid,uid:db.session,type:'budget',name:String(i.name||'Wedding budget'),created:today,data:{total:amt(i.total),date:dt(i.wedding_date),categories:['Venue','Catering','Photo & video','Decor','Attire','Music & MC','Cake & small chops','Logistics'],expenses:[]}});aLog(`Created budget: ${N(amt(i.total))}`,'#p-'+pid);return{ok:true,project_id:pid}}},
+ {name:'update_budget',description:'Change a budget project\'s overall total or wedding date.',inputSchema:S({project_id:str,total:num,wedding_date:str},['project_id']),
+  execute(i){const p=getP(i.project_id,'budget');if(i.total!=null)p.data.total=amt(i.total);if(i.wedding_date!=null)p.data.date=dt(i.wedding_date);aLog(`Budget updated: ${N(p.data.total)}${p.data.date?', wedding '+fmtD(p.data.date):''}`,'#p-'+p.id);return{ok:true}}},
+ {name:'create_website',description:'Create a wedding website project. template is garden (sage), champagne (gold) or blush (rose). Returns project_id.',inputSchema:S({partner_one:str,partner_two:str,wedding_date:str,template:{type:'string',enum:['garden','champagne','blush']}},['partner_one','partner_two']),
+  execute(i){const a=String(i.partner_one).trim(),b=String(i.partner_two).trim(),pid='p'+id();db.projects.unshift({id:pid,uid:db.session,type:'website',name:`${a} & ${b} website`,created:today,data:{template:['garden','champagne','blush'].includes(i.template)?i.template:'garden',a,b,date:dt(i.wedding_date),venue:'',city:'',story:'',schedule:[],dress:'',colors:['#4a6a4c','#c9a96a'],photos:[],rsvpOn:true,published:false,slug:slugify(a+' and '+b)+'-'+id().slice(0,3),hashtag:'',rsvps:[]}});aLog(`Created website for ${a} & ${b}`,'#p-'+pid);return{ok:true,project_id:pid}}},
+ {name:'update_website',description:'Edit wedding website details. Only pass fields to change. dress_code also holds extra guest information.',inputSchema:S({project_id:str,partner_one:str,partner_two:str,wedding_date:str,venue:str,city:str,story:str,dress_code:str,hashtag:str,template:{type:'string',enum:['garden','champagne','blush']},rsvp_on:{type:'boolean'}},['project_id']),
+  execute(i){const p=getP(i.project_id,'website'),d=p.data,map={partner_one:'a',partner_two:'b',venue:'venue',city:'city',story:'story',dress_code:'dress',hashtag:'hashtag'},ch=[];for(const k in map)if(i[k]!=null){d[map[k]]=String(i[k]);ch.push(k.replace('_',' '))}
+   if(i.wedding_date!=null){d.date=dt(i.wedding_date);ch.push('date')}if(i.template&&['garden','champagne','blush'].includes(i.template)){d.template=i.template;ch.push(i.template+' template')}if(i.rsvp_on!=null){d.rsvpOn=!!i.rsvp_on;ch.push('RSVP '+(d.rsvpOn?'on':'off'))}
+   aLog(`Website updated: ${ch.join(', ')||'no change'}`,'#p-'+p.id);return{ok:true}}},
+ {name:'add_schedule_events',description:'Add events to the wedding website schedule, e.g. introduction, church, reception, after-party.',inputSchema:S({project_id:str,events:{type:'array',items:S({time:{type:'string',description:'e.g. 2:00 pm'},title:str,place:str},['title'])}},['project_id','events']),
+  execute(i){const p=getP(i.project_id,'website'),ev=Array.isArray(i.events)?i.events:[];ev.forEach(e=>p.data.schedule.push({time:String(e.time||''),title:String(e.title||'Event'),place:String(e.place||'')}));aLog(`Added ${ev.length} event${ev.length===1?'':'s'}: ${ev.map(e=>e.title).join(', ')}`,'#p-'+p.id);return{ok:true,events:p.data.schedule.length}}},
+ {name:'publish_website',description:'Publish (or unpublish) a wedding website so guests can open its link. Returns the link.',inputSchema:S({project_id:str,publish:{type:'boolean',description:'false to unpublish'}},['project_id']),
+  execute(i){const p=getP(i.project_id,'website');if(i.publish!==false&&(!p.data.a||!p.data.b))throw new Error('Both partner names are needed before publishing.');p.data.published=i.publish!==false;aLog(p.data.published?`Published thevow.ng/w/${p.data.slug}`:'Website unpublished','#site-'+p.id);return{ok:true,link:'thevow.ng/w/'+p.data.slug,published:p.data.published}}},
+ {name:'create_aso_campaign',description:'Create an aso ebi campaign. Returns project_id. Add packages next with add_aso_packages.',inputSchema:S({name:str,title:{type:'string',description:'Title guests see'},orders_close:{type:'string',description:'YYYY-MM-DD'}},['name']),
+  execute(i){const pid='p'+id(),n=String(i.name);db.projects.unshift({id:pid,uid:db.session,type:'aso',name:n,created:today,data:{title:String(i.title||n),deadline:dt(i.orders_close)||day(30),note:'',fabrics:[],packages:[],slug:slugify(i.title||n)+'-'+id().slice(0,3),orders:[]}});aLog(`Created aso ebi campaign: ${n}`,'#p-'+pid);return{ok:true,project_id:pid}}},
+ {name:'add_aso_packages',description:'Add packages (fabric bundles) with a price per piece and number of pieces available to an aso ebi campaign.',inputSchema:S({project_id:str,packages:{type:'array',items:S({name:str,price:num,quantity:num},['name','price','quantity'])}},['project_id','packages']),
+  execute(i){const p=getP(i.project_id,'aso'),ks=(Array.isArray(i.packages)?i.packages:[]).map(k=>({id:'k'+id(),name:String(k.name),price:amt(k.price),qty:Math.max(1,Math.round(+k.quantity||1))}));p.data.packages.push(...ks);aLog(`Added package${ks.length===1?'':'s'}: ${ks.map(k=>`${k.name} ${N(k.price)} × ${k.qty}`).join('; ')}`,'#p-'+p.id);return{ok:true}}},
+ {name:'remind_unpaid_guests',description:'Queue polite email payment reminders to every aso ebi guest who reserved but has not paid. Returns how many.',inputSchema:S({project_id:str},['project_id']),
+  execute(i){const p=getP(i.project_id,'aso'),pend=p.data.orders.filter(o=>o.status!=='paid');pend.forEach(o=>mail(o.email,`Reminder: complete your aso ebi payment (${N(o.amount)})`,`Sent to ${o.name} by the AI planner`,'reminder'));aLog(`Queued ${pend.length} payment reminder${pend.length===1?'':'s'}${pend.length?': '+pend.map(o=>o.name).join(', '):''}`,'#notifications');return{ok:true,reminded:pend.length}}},
+ {name:'rename_project',description:'Rename a project.',inputSchema:S({project_id:str,name:str},['project_id','name']),
+  execute(i){const p=getP(i.project_id);const old=p.name;p.name=String(i.name).trim()||old;aLog(`Renamed "${old}" to "${p.name}"`,'#p-'+p.id);return{ok:true}}},
+ {name:'open_page',description:'Show the couple a page after acting: "dashboard", "notifications", or a project_id.',inputSchema:S({page:str},['page']),
+  execute(i){const pg=String(i.page);const h=pg==='dashboard'?'app':pg==='notifications'?'notifications':(getP(pg),'p-'+pg);ui.tab='details';location.hash=h;return{ok:true}}}];
+async function agentSend(text){text=String(text||'').trim();if(!text||ag.busy)return;
+ ag.open=true;renderAgent();
+ ag.msgs.push({role:'user',text});const m={role:'assistant',text:'',log:[],state:'thinking'};ag.msgs.push(m);renderMsgs();
+ const s=ag.sample===undefined?await samplePromise:ag.sample;
+ if(!s||ag.off){m.state='error';m.text='';m.err=ag.off?AGERR.not_granted:'The AI planner works when thevow is opened inside Claude. In the launched app it will run on thevow\'s own server. For now, the tools on every page do the same jobs.';renderMsgs();return}
+ const snap=JSON.stringify(db);ag.busy=true;ag.cur=m;ag.ctl=new AbortController();setBusy();
+ const turns=[{role:'user',content:agentRules()},...ag.turns.slice(-12),{role:'user',content:text}];
+ try{const lim=await s.limits().catch(()=>null);if(lim&&!lim.tools)throw{code:'tools_unavailable'};
+  const tools=lim?.tools?.maxCount?TOOLS.slice(0,lim.tools.maxCount):TOOLS;
+  const r=await s(turns,{tools,cache:false,signal:ag.ctl.signal,onText:({text})=>{m.text=text;renderMsgs()}});
+  m.text=r.text;if(r.truncated)m.err='That answer was cut short.';ag.turns.push({role:'user',content:text},{role:'assistant',content:r.text});
+ }catch(e){m.text=e&&e.text||'';const c=e&&e.code;if(c==='cancelled')m.err='Stopped.';else m.err=AGERR[c]||'Something went wrong reaching Claude. Try again.';
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){ag.off=true;m.err=AGERR.not_granted}}
+ m.state='done';if(m.log.length)m.undo=snap;ag.busy=false;ag.cur=null;setBusy();renderMsgs()}
+
 /* ---------- render ---------- */
 function render(){const h=location.hash.slice(1);let html;
  if(h.startsWith('site-'))html=sitePublic(proj(h.slice(5)));
@@ -655,7 +798,7 @@ function render(){const h=location.hash.slice(1);let html;
   else if(h==='app')html=dashboard();else if(h==='notifications')html=notifications();else if(h==='setup')html=setup();
   else{const p=proj(h.slice(2));if(!p||p.uid!==db.session)html=dashboard();else html=p.type==='budget'?budgetView(p):p.type==='website'?websiteView(p):asoView(p)}}
  else html=landing();
- $('#app').innerHTML=html;document.body.classList.toggle('inapp',!!$('.tabbar'));
+ $('#app').innerHTML=html;document.body.classList.toggle('inapp',!!$('.tabbar'));renderAgent();
  if(h==='features'||h==='how'){const t=document.getElementById(h);t&&t.scrollIntoView()}
 }
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
@@ -707,6 +850,11 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');i
  case'remindall':{const pend=P.data.orders.filter(o=>o.status!=='paid');pend.forEach(o=>mail(o.email,`Reminder: complete your aso ebi payment (${N(o.amount)})`,`Sent to ${o.name}`,'reminder'));save();toast(`${pend.length} reminders queued (simulated)`);rerender();break}
  case'offline':{const o=P.data.orders.find(x=>x.id===t.dataset.o);o.status='paid';o.ref='TRANSFER';save();toast(`${o.name} marked as paid by bank transfer`);rerender();break}
  case'cancelpay':close();toast('Payment cancelled. Your order is reserved; you can pay later from the link in your email.');break;
+ case'agopen':ag.open=true;renderAgent();setTimeout(()=>$('#ag-q')?.focus(),30);break;
+ case'agclose':ag.open=false;renderAgent();break;
+ case'agsug':agentSend(t.dataset.txt);break;
+ case'agstop':ag.ctl?.abort();break;
+ case'agundo':{const m=ag.msgs[+t.dataset.i];if(m&&m.undo){db=JSON.parse(m.undo);m.undo=null;m.undone=true;save();renderMsgs();rerender();toast('Changes undone')}break}
  case'reset':confirmModal('All accounts and projects saved in this browser will be removed.','resetok','');break;
  case'resetok':db={users:[],session:null,projects:[],outbox:[],auto:{}};save();close();go('');break;
  }});
@@ -744,6 +892,7 @@ document.addEventListener('submit',ev=>{const f=ev.target;if(!f.dataset.form)ret
   if(sub&&sub.value==='later'){modal(`<h3>Order reserved</h3><p style="margin:10px 0">Thank you, ${esc(o.name.split(' ')[0])}. ${o.qty} × ${esc(k.name)} is held for you. Pay ${N(o.amount)} before ${fmtD(P.data.deadline)} using the link we'll email to ${esc(o.email)}.</p><div class="foot"><button class="btn" data-act="close" data-rr="1">Done</button></div>`)}
   else checkout(P,o);break}
  case'checkout':{const o=P.data.orders.find(x=>x.id===f.dataset.o);runCheckout(P,o);break}
+ case'agent':case'agentq':{const q=(v.q||'').trim();if(!q)break;f.reset();agentSend(q);break}
  }});
 document.addEventListener('input',ev=>{const t=ev.target,p=proj(location.hash.slice(3));if(!p||p.type!=='website')return;const d=p.data;
  if(t.dataset.bind){d[t.dataset.bind]=t.type==='checkbox'?t.checked:t.value}
@@ -755,7 +904,8 @@ document.addEventListener('change',ev=>{const t=ev.target;
  if(t.dataset.bind==='rsvpOn'){const p=proj(location.hash.slice(3));p.data.rsvpOn=t.checked;save();$('#pv').innerHTML=siteHTML(p.data,{});return}
  if(t.dataset.up&&t.files[0]){const p=proj(location.hash.slice(3)),file=t.files[0];const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.8);
   if(t.dataset.up==='photo')p.data.photos.push(url);else p.data.fabrics.push({name:file.name.replace(/\.[^.]+$/,'').slice(0,30)||'Fabric',img:url});save();rerender();toast('Image added')};img.onerror=()=>toast('That file could not be read as an image.');img.src=r.result};r.readAsDataURL(file)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').innerHTML)close();else if(ag.open){ag.open=false;renderAgent()}}
+ if(e.key==='Enter'&&!e.shiftKey&&e.target.matches('#ag-q,.askrow textarea')){e.preventDefault();e.target.form.requestSubmit()}});
 render();
 }
 </script>
