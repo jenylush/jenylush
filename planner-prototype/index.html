@@ -223,6 +223,41 @@ code{font-size:13px;background:var(--ivory);padding:1px 5px;border-radius:5px;ov
  .outbox .it{grid-template-columns:minmax(0,1fr)}
 }
 
+/* landing */
+.roomy{padding-block:clamp(72px,10vw,136px)}
+.center{text-align:center}
+.btn.lg{min-height:54px;padding:0 28px;font-size:16px;border-radius:12px}
+.lhero{background:linear-gradient(180deg,var(--sage-s) 0%,var(--sage-s) 72%,var(--bg) 100%);padding:clamp(48px,7vw,96px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(40px,6vw,80px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.lhero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center;min-height:min(72svh,680px)}
+.lh-kicker{font-weight:600;color:var(--sage-d);margin-bottom:20px;font-size:15px}
+.lhero h1{font-size:clamp(46px,6.2vw,84px);line-height:1.02;letter-spacing:-.02em}
+.lhero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);margin:26px 0 34px;max-width:28em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.askpill{display:flex;align-items:center;gap:12px;margin-top:40px;max-width:460px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 18px;color:var(--ink);text-decoration:none;box-shadow:0 12px 30px -22px rgba(30,50,30,.5)}
+.askpill span{flex:1;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.askpill b{background:var(--sage);color:var(--on-sage);border-radius:99px;padding:8px 16px;font-size:14px;white-space:nowrap}
+.lh-art{position:relative;max-width:600px;justify-self:end;width:100%}
+.lh-float{position:absolute;left:-4%;bottom:12%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -24px rgba(30,50,30,.55);display:grid;gap:2px}
+.lh-float span{font-weight:600;font-size:14px;color:var(--sage-d)}
+.lh-float small{color:var(--muted);font-size:13px}
+.ltools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(36px,5vw,64px)}
+.ltool{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,36px);cursor:pointer;color:var(--ink);font:inherit;display:grid;gap:12px;align-content:start;transition:border-color .2s,transform .2s}
+.ltool:hover{border-color:var(--sage);transform:translateY(-2px)}
+.ltool .ic{width:52px;height:52px;border-radius:16px;background:var(--sage-s);color:var(--sage-d);display:grid;place-items:center}
+.ltool p{color:var(--muted)}
+.ltool .more{color:var(--sage);font-weight:600;font-size:15px}
+.lsub{color:var(--muted);font-size:clamp(17px,1.5vw,19px);margin:20px 0 30px;max-width:30em}
+.mod h2{font-size:clamp(32px,4vw,48px)}
+.swrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,64px)}
+.lsteps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:600 22px "Cormorant Garamond",serif;margin-bottom:16px}
+.lsteps h3{font-size:24px;margin-bottom:6px}.lsteps p{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){.ltool{transition:none}}
+@media(max-width:900px){.lhero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.lh-art{justify-self:center;max-width:460px}.ltools{grid-template-columns:minmax(0,1fr)}.lsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.showcase .rng{margin-top:58px}
+@media(max-width:600px){.lhero .wrap{display:flex;flex-direction:column;gap:0}.lh-copy{display:contents}.lh-kicker{order:1}.lhero h1{order:2}.lh-art{order:3;max-width:330px;margin:20px auto 0}.lhero .lead{order:4;margin-top:8px}.lhero .ctas{order:5}.askpill{order:6;width:100%;max-width:100%;align-self:stretch}.askpill span{width:0}
+ .nav .links{width:auto!important;margin-left:auto!important}.logo small{display:none}
+ .lhero .ctas .btn{flex:1 1 100%}.askpill{margin-top:28px}.lh-float{left:0;bottom:4%;padding:10px 12px}.lsteps{grid-template-columns:minmax(0,1fr)}.roomy{padding-block:64px}}
 /* cost estimate */
 .rng{margin:44px 0 8px;position:relative}
 .rng .trk{position:relative;height:16px;border-radius:99px;background:var(--ivory);border:1px solid var(--line)}
@@ -451,7 +486,7 @@ function seedDemo(){
 /* ---------- shells ---------- */
 const proto='<div class="proto">Prototype for review · data stays in this browser · payments and emails are simulated</div>';
 function pubNav(){const u=me();return `${proto}<nav class="nav"><div class="in band" style="padding-block:12px"><a class="logo" href="#">${logoMark()}<span>thevow<small>wedding planner</small></span></a>
- <div class="links"><a class="hide-s" href="#features">Features</a><a class="hide-s" href="#how">How it works</a>${u?'<a class="btn sm" href="#app">My dashboard</a>':'<a href="#login">Log in</a><a class="btn sm" href="#signup">Get started</a>'}</div></div></nav>`}
+ <div class="links"><button class="link hide-s" style="color:var(--ink);font-weight:500" data-act="scrollto" data-k="l-budget">Features</button><button class="link hide-s" style="color:var(--ink);font-weight:500" data-act="scrollto" data-k="how">How it works</button>${u?'<a class="btn sm" href="#app">My dashboard</a>':'<a href="#login">Log in</a><a class="btn sm" href="#signup">Get started</a>'}</div></div></nav>`}
 function logoMark(){return `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 32V16a12 12 0 0 1 24 0v16" fill="none" stroke="var(--sage)" stroke-width="2.4"/><ellipse cx="9" cy="9" rx="3" ry="6" fill="var(--sage-m)" transform="rotate(-40 9 9)"/><ellipse cx="25" cy="9" rx="3" ry="6" fill="var(--sage-m)" transform="rotate(40 25 9)"/><circle cx="17" cy="4" r="3" fill="var(--gold)"/><circle cx="17" cy="22" r="4" fill="var(--rose)"/></svg>`}
 function appNav(active){const u=me();const L=(h,t)=>`<a href="#${h}" class="${active===h?'on':''}">${t}</a>`,B=(h,t,ic)=>`<a href="#${h}" class="${active===h||(h==='app'&&active==='')?'on':''}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</a>`;
  return `${proto}<nav class="nav"><div class="in band" style="padding-block:12px"><a class="logo" href="#app">${logoMark()}<span>thevow</span></a>
@@ -465,51 +500,46 @@ function footer(){return `<footer class="band"><div class="wrap"><div><a class="
 
 /* ---------- landing ---------- */
 function landing(){
- const pv=bsum({total:18500000,expenses:[{cost:15550000,payments:[{amt:7650000}]}]});
- return pubNav()+`<header class="hero band"><div class="wrap">
- <div><h1>Plan the wedding. Keep the joy.</h1>
- <p class="lead">Tell thevow what you need in plain words and it gets done: expenses logged, your wedding website updated, aso ebi set up. Or use the tools yourself. No spreadsheets, no WhatsApp scramble.</p>
- <div class="ctas"><a class="btn" href="#signup">Get started, it's free</a><a class="btn ghost" href="#features">Explore features</a></div>
- <div class="trust"><span><b>AI planner</b>, just tell it</span><span><b>3 tools</b>, use one or all</span><span><b>Paystack</b> payments for aso ebi</span><span><b>Email</b> reminders built in</span></div></div>
- <div>${heroArt()}</div></div></header>
+ const tools=[['budget','Budget tracker','See what weddings cost in your city, then track every naira and vendor payment.','l-budget'],['website','Wedding website','A beautiful site with your story, schedule and RSVPs, ready in an evening.','l-website'],['aso','Aso ebi organiser','One link for guests to choose fabric, pay with Paystack and add a delivery address.','l-aso']];
+ return pubNav()+`<header class="lhero"><div class="wrap">
+ <div class="lh-copy"><p class="lh-kicker">Wedding planning for Nigerian couples</p>
+ <h1>Plan the wedding.<br>Keep the joy.</h1>
+ <p class="lead">Budget, website and aso ebi in one calm place, with an AI planner that does the busywork when you ask.</p>
+ <div class="ctas"><a class="btn lg" href="#signup">Get started free</a><button class="btn ghost lg" data-act="demo">Explore the demo</button></div>
+ <a class="askpill" href="#signup" aria-label="Try the AI planner"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--gold)" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z"/></svg><span>“We paid the caterer another ₦1m today”</span><b>Do it</b></a></div>
+ <div class="lh-art">${heroArt()}<div class="lh-float"><span>✓ Recorded ₦1,000,000 to the caterer</span><small>₦1,300,000 left · due 27 Nov</small></div></div>
+ </div></header>
 
- <section class="band"><div class="wrap mod">
-  <div><p class="tag">Your AI wedding planner</p><h2>Say it once. thevow does the rest.</h2><p class="muted" style="margin:14px 0 20px;max-width:32em">Type a message the way you'd text a planner. It records the payment, adds the event, builds the page or chases the unpaid aso ebi, then tells you exactly what it changed. One tap undoes it.</p>
-  <ul style="margin-top:0"><li>"We paid the caterer another ₦1m today"</li><li>"Add the after-party at 9pm and publish the website"</li><li>"Who still owes for aso ebi? Remind them"</li></ul><a class="btn" href="#signup">Try the AI planner</a></div>
+ <section class="band roomy"><div class="wrap"><h2 class="center" style="max-width:15em;margin:0 auto">Three tools. Use one, or all three.</h2>
+ <div class="ltools">${tools.map(t=>`<button class="ltool" data-act="scrollto" data-k="${t[3]}"><span class="ic">${ICON[t[0]]}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="more">See how it works</span></button>`).join('')}</div></div></section>
+
+ <section class="band roomy" style="background:var(--ivory)"><div class="wrap mod">
+  <div><h2>Say it once. thevow does the rest.</h2><p class="lsub">Text it the way you'd text a planner. It records the payment, adds the event or chases unpaid aso ebi, then shows exactly what changed. One tap undoes it.</p><a class="btn" href="#signup">Try the AI planner</a></div>
   <div class="chatmock" aria-label="Example conversation with the AI planner"><div class="ag-u">Add our DJ for ₦900k, we've paid half, balance due 31 January</div>
-  <div class="ag-a"><div class="ag-log"><span>✓ Added expense: DJ · ₦900,000 (₦450,000 paid)</span><span>✓ Payment deadline set for 31 Jan 2027</span></div><div class="tx">Done. Your DJ is under Music &amp; MC with ₦450,000 left to pay. You'll get an email reminder a week before 31 January.</div></div>
-  <div class="ag-u">What's overdue?</div><div class="ag-a"><div class="tx">Just one: the caterer's balance of ₦2,300,000 was due 27 November. Want me to record a payment?</div></div></div>
+  <div class="ag-a"><div class="ag-log"><span>✓ Added expense: DJ · ₦900,000 (₦450,000 paid)</span><span>✓ Payment deadline set for 31 Jan 2027</span></div><div class="tx">Done. You'll get a reminder a week before 31 January.</div></div></div>
  </div></section>
 
- <section class="band" id="features" style="padding-top:0"><div class="wrap">
- <h2 style="max-width:16em">Three tools that work on their own, and better together</h2>
- <p class="muted" style="margin-top:10px;max-width:40em">Start with whichever part of the planning is keeping you up at night. Nothing forces you into the other two.</p></div></section>
-
- <section class="band" style="padding-top:0"><div class="wrap mod">
-  <div class="showcase"><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${ring(pv.paid/pv.committed)}<div><span class="muted small">Total budget</span><div class="serif" style="font-size:34px">${N(18500000)}</div><span class="chip">${N(pv.left)} unallocated</span></div></div>
-  <div class="stackbar" style="margin-top:18px"><i style="width:41%;background:var(--sage)"></i><i style="width:43%;background:var(--gold)"></i></div>
-  <div class="legend"><span style="--c:var(--sage)">Paid ${N(7650000)}</span><span style="--c:var(--gold)">Owed to vendors ${N(7900000)}</span><span style="--c:var(--line)">Free</span></div>
-  <div class="remind" style="margin-top:16px"><div class="it"><span><b>Ìbílẹ̀ Kitchens</b><br><span class="small muted">Catering balance · 3 days overdue</span></span><span class="chip bad">${N(2300000)}</span></div><div class="it"><span><b>Petals by Ronke</b><br><span class="small muted">Decor · due in 6 days</span></span><span class="chip gold">${N(1800000)}</span></div></div></div>
-  <div><p class="tag">Budget tracker</p><h2>Know where every naira is going</h2><ul><li>Pick your city and guest count to see what weddings there typically cost</li><li>Set one overall budget and split it into categories</li><li>Add vendors, record deposits and part-payments</li><li>Balances and remaining budget update themselves</li><li>Deadline reminders by email before money is due</li></ul><a class="btn" href="#signup">Create a budget</a></div>
+ <section class="band roomy" id="l-budget"><div class="wrap mod">
+  <div class="showcase"><p class="small muted">Weddings in Lagos Island · 400 guests</p>${rangeBar(18500000,estimate('lagos-island',400))}
+  <div style="display:flex;gap:18px;align-items:center;margin-top:8px">${ring(.49)}<div><span class="muted small">Paid so far</span><div class="serif" style="font-size:30px">${N(7650000)}</div><span class="small muted">of ${N(15550000)} committed</span></div></div></div>
+  <div><h2>Know what it costs, and where every naira goes</h2><p class="lsub">Pick your city and guest count to see what weddings there typically cost. Then add vendors, record deposits, and get reminded before balances are due.</p><a class="btn" href="#signup">Create a budget</a></div>
  </div></section>
 
- <section class="band" style="background:var(--ivory)"><div class="wrap mod flip">
-  <div class="showcase" style="background:var(--surface);display:grid;place-items:center"><div class="phone" style="height:460px;width:min(100%,280px)"><div class="scr">${siteHTML(sampleSite(),{})}</div></div></div>
-  <div><p class="tag">Wedding website builder</p><h2>A beautiful website in an evening, no code</h2><ul><li>Pick a template, add your names, date and venue</li><li>Schedules for the introduction, church and reception</li><li>Photos, dress code and colours of the day</li><li>RSVP form that emails you every response</li><li>A shareable link to drop in the family group chat</li></ul><a class="btn" href="#signup">Build my website</a></div>
+ <section class="band roomy" id="l-website" style="background:var(--sage-s)"><div class="wrap mod flip">
+  <div style="display:grid;place-items:center"><div class="phone" style="height:520px;width:min(100%,290px)"><div class="scr">${siteHTML(sampleSite(),{})}</div></div></div>
+  <div><h2>A wedding website your guests will love</h2><p class="lsub">Choose a template, add your names, venue and schedule, and share one link in the family group chat. Every RSVP lands in your inbox.</p><a class="btn" href="#signup">Build my website</a></div>
  </div></section>
 
- <section class="band"><div class="wrap mod">
-  <div class="showcase"><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">${['damask','lace','adire','stripe'].map(p=>swatch(p,96,130)).join('')}</div>
-  <div class="pkg" style="margin-top:14px"><span><b>Lace + gele (women)</b><br><span class="small muted">38 of 60 paid</span></span><b class="nowrap">${N(85000)}</b></div>
-  <div class="pkg" style="border:0"><span><b>Aso-oke + fila (men)</b><br><span class="small muted">21 of 50 paid</span></span><b class="nowrap">${N(70000)}</b></div>
-  <div class="sharebox"><code>thevow.ng/a/tolu-kunle-asoebi</code><span class="chip">Paystack</span></div></div>
-  <div><p class="tag">Aso ebi organiser & tracker</p><h2>Sell your aso ebi with one link</h2><ul><li>Upload fabric photos and set package prices</li><li>Guests order with their name, phone and delivery address</li><li>Paystack payments verified automatically</li><li>A live register of who has paid and who hasn't</li><li>Polite reminders to guests who reserved but haven't paid</li></ul><a class="btn" href="#signup">Start a campaign</a></div>
+ <section class="band roomy" id="l-aso"><div class="wrap mod">
+  <div class="showcase"><div class="swrow">${['damask','lace','adire','stripe'].map(p=>swatch(p,96,132)).join('')}</div>
+  <div class="pkg" style="border:0;margin-top:12px"><span><b>Lace + gele</b><br><span class="small muted">38 of 60 paid</span></span><b class="nowrap">${N(85000)}</b></div></div>
+  <div><h2>Aso ebi without the WhatsApp chaos</h2><p class="lsub">Upload fabrics, set prices and share one link. Guests order and pay with Paystack, and your register shows who has paid and who hasn't.</p><a class="btn" href="#signup">Start a campaign</a></div>
  </div></section>
 
- <section class="band" id="how" style="background:var(--ivory)"><div class="wrap"><h2>From sign up to sorted in four steps</h2>
- <div class="steps">${[['Sign up','Just your name, email, phone and a password. No wedding details yet.'],['Pick a tool','Budget, website or aso ebi. Start with one.'],['Quick setup','Each tool asks only what it needs: a budget figure, a template, a campaign name.'],['Manage','Track, share and get reminders. Come back to add more whenever.']].map((s,i)=>`<div class="card"><b>${i+1}</b><h3 style="font-size:22px;margin:6px 0">${s[0]}</h3><p class="muted small">${s[1]}</p></div>`).join('')}</div></div></section>
+ <section class="band roomy" id="how" style="background:var(--ivory)"><div class="wrap"><h2 class="center">Sorted in four steps</h2>
+ <div class="lsteps">${[['Sign up','Name, email, phone and password. Nothing more.'],['Pick a tool','Budget, website or aso ebi.'],['Quick setup','Each tool asks only what it needs.'],['Relax a little','Track, share, get reminders, or just ask the AI.']].map((x,i)=>`<div><b>${i+1}</b><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>
 
- <section class="cta-band band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center"><div><h2>Ready when you are</h2><p style="margin-top:8px;opacity:.9">Free to start. Look around the demo first if you like.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#signup">Get started</a><button class="btn" data-act="demo" style="background:transparent;color:var(--on-sage)">Explore the demo</button></div></div></section>
+ <section class="cta-band band roomy"><div class="wrap center"><h2 style="font-size:clamp(36px,5vw,56px)">Ready when you are</h2><p style="margin:14px auto 28px;opacity:.9;max-width:28em">Free to start. Have a look around the demo first if you like.</p><div class="ctas" style="justify-content:center"><a class="btn lg" href="#signup">Get started</a><button class="btn lg" data-act="demo" style="background:transparent;color:var(--on-sage)">Explore the demo</button></div></div></section>
  ${footer()}`}
 function sampleSite(){return{template:'garden',a:'Amaka',b:'Dayo',date:day(160),venue:'Oak Lawn Gardens',city:'Ikoyi, Lagos',story:'',schedule:[{time:'11:00 am',title:'Church ceremony',place:'Holy Trinity, Ikoyi'},{time:'2:00 pm',title:'Reception',place:'Oak Lawn Gardens'}],dress:'Sage and gold',colors:['#4a6a4c','#c9a96a'],photos:[],rsvpOn:true,rsvps:[]}}
 
@@ -848,12 +878,12 @@ function render(){const h=location.hash.slice(1);let html;
   else{const p=proj(h.slice(2));if(!p||p.uid!==db.session)html=dashboard();else html=p.type==='budget'?budgetView(p):p.type==='website'?websiteView(p):asoView(p)}}
  else html=landing();
  $('#app').innerHTML=html;document.body.classList.toggle('inapp',!!$('.tabbar'));renderAgent();
- if(h==='features'||h==='how'){const t=document.getElementById(h);t&&t.scrollIntoView()}
+ if(h==='features'||h==='how'){const t=document.getElementById(h==='features'?'l-budget':h);t&&t.scrollIntoView()}
 }
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
 function go(h){if(location.hash.slice(1)===h)rerender();else location.hash=h}
 let lastBase='';
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='features'||h==='how'){if(!$('#features'))render();document.getElementById(h)?.scrollIntoView();return}render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='features'||h==='how'){if(!$('#how'))render();document.getElementById(h==='features'?'l-budget':h)?.scrollIntoView();return}render();scrollTo(0,0)});
 
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,P=t.dataset.p?proj(t.dataset.p):null;
@@ -899,6 +929,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');i
  case'remindall':{const pend=P.data.orders.filter(o=>o.status!=='paid');pend.forEach(o=>mail(o.email,`Reminder: complete your aso ebi payment (${N(o.amount)})`,`Sent to ${o.name}`,'reminder'));save();toast(`${pend.length} reminders queued (simulated)`);rerender();break}
  case'offline':{const o=P.data.orders.find(x=>x.id===t.dataset.o);o.status='paid';o.ref='TRANSFER';save();toast(`${o.name} marked as paid by bank transfer`);rerender();break}
  case'cancelpay':close();toast('Payment cancelled. Your order is reserved; you can pay later from the link in your email.');break;
+ case'scrollto':document.getElementById(t.dataset.k)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});break;
  case'agopen':ag.open=true;renderAgent();setTimeout(()=>$('#ag-q')?.focus(),30);break;
  case'agclose':ag.open=false;renderAgent();break;
  case'agsug':agentSend(t.dataset.txt);break;
